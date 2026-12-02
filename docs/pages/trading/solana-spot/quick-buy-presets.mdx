@@ -5,7 +5,7 @@ description: "Three one-click buy profiles. Each stores amount, sell %, slippage
 
 # Quick-buy presets
 
-Three configurable presets — **Preset 1**, **Preset 2**, **Preset 3** — each holding a full set of trade parameters. Pick the active preset and every quick-buy pill in Pulse, Discover, and the watchlist uses it.
+Three configurable presets — shown as **P1**, **P2**, **P3** — each holding a full set of trade parameters. Pick the active preset and every quick-buy pill in Trenches (Pulse), Trending, and the watchlist uses it.
 
 ## What each preset stores
 
@@ -23,7 +23,7 @@ Settings are stored server-side per user and sync on login. Switching the active
 ## Setting presets
 
 1. Open the **Quick Buy settings** (gear icon on the quick-buy pill, or from the trade page).
-2. Pick Preset 1 / 2 / 3.
+2. Pick P1 / P2 / P3.
 3. Enter amount, sell %, slippage, priority fee.
 4. Pick MEV mode (Solana only).
 5. Optionally set a custom RPC (Solana only).
@@ -35,8 +35,8 @@ One click on the preset tab. The pill updates immediately. All subsequent quick-
 
 ## Where quick-buys appear
 
-- **Pulse** — buy pill on every row, in New / Final Stretch / Migrated columns
-- **Discover** — buy pill on Trending, New Pairs, DEX, Live rows
+- **Trenches (Pulse)** — buy pill on every row, in New / Soon / Migrated columns
+- **Trending** — buy pill on Trending, New Pairs, Gainers and Top rows
 - **Watchlist** — quick buy from the watchlist overlay
 - **Search** — buy pill on search results
 - **Wallet Tracker** — quick buy next to a tracked wallet's trade
@@ -45,14 +45,14 @@ One click on the preset tab. The pill updates immediately. All subsequent quick-
 
 If the preset's slippage or priority fee is unusually high, a confirmation dialog fires when you click the pill. You must confirm to proceed. See [Slippage and priority fees](/trading/solana-spot/slippage-priority-fees).
 
-## Preset behavior on Monad
+## Preset behavior on EVM chains
 
-Monad trading supports quick-buy amount, sell %, slippage, and priority fee. It does **not** expose:
+Ethereum, Base, BNB Chain and Robinhood Chain keep their own per-chain preset with slippage and gas (auto or manual). They do **not** expose:
 
-- **MEV mode** — no Jito/Nozomi equivalent on Monad
-- **Custom RPC** override
+- **MEV mode** — Solana only
+- **Custom RPC** override — Solana only
 
-See [Trading on Monad](/trading/monad).
+Other EVM chains use fixed one-click buy amounts and sell percentages instead of presets.
 
 ## Suggested preset layouts
 
@@ -60,9 +60,9 @@ No right answer — build what you trade. A common layout:
 
 | Preset | Amount | Slippage | MEV mode | Use case |
 |---|---|---|---|---|
-| Preset 1 | `0.05` SOL | 15% | Off | Safe probes on new tokens |
-| Preset 2 | `0.25` SOL | 20% | Reduced | Normal size on trending |
-| Preset 3 | `1.0` SOL | 25% | Secure | Conviction buys on liquid pools |
+| P1 | `0.05` SOL | 15% | Off | Safe probes on new tokens |
+| P2 | `0.25` SOL | 20% | Reduced | Normal size on trending |
+| P3 | `1.0` SOL | 25% | Secure | Conviction buys on liquid pools |
 
 Adjust for your portfolio size and risk.
 

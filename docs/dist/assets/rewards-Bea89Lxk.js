@@ -1,0 +1,12 @@
+import{u as t,j as e}from"./index-R9Jm-Ows.js";const i={title:"Rewards",description:"Interstate rewards are unified under Credits. See the full guide on the Credits page.",date:"2026-04-24"};function s(n){const r={a:"a",div:"div",h1:"h1",h2:"h2",header:"header",li:"li",p:"p",strong:"strong",ul:"ul",...t(),...n.components};return e.jsxs(e.Fragment,{children:[e.jsx(r.header,{children:e.jsxs(r.h1,{id:"rewards",children:["Rewards",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#rewards",children:e.jsx(r.div,{"data-autolink-icon":!0})})]})}),`
+`,e.jsxs(r.p,{children:["Interstate's rewards program is unified under a single currency: ",e.jsx(r.strong,{children:"Credits"}),". Every trade, every quest, every referral, every social action earns Credits — and Credits drive your rank, your multiplier, and your SOL cashback."]}),`
+`,e.jsx(r.p,{children:"For the complete breakdown of how Credits work, how the five ranks progress, how SOL cashback pays out, how referrals compound, and how to maximize your earnings — see the full guide:"}),`
+`,e.jsxs(r.strong,{children:["→ ",e.jsx(r.a,{href:"/credits",children:"How Credits, Ranks & Rewards Work"})]}),`
+`,e.jsxs(r.h2,{id:"quick-summary",children:["Quick Summary",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#quick-summary",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(r.ul,{children:[`
+`,e.jsxs(r.li,{children:["Every trade earns ",e.jsx(r.strong,{children:"Credits"}),". More Credits = higher ",e.jsx(r.strong,{children:"rank"})," (Degen → Warrior → Gladiator → Commander → Titan)."]}),`
+`,e.jsxs(r.li,{children:["Higher ranks apply a bigger ",e.jsx(r.strong,{children:"multiplier"})," (up to ",e.jsx(r.strong,{children:"4×"}),") to everything you earn going forward."]}),`
+`,e.jsxs(r.li,{children:["Every spot trade also returns a percentage of the platform fee as real ",e.jsx(r.strong,{children:"SOL cashback"})," — from ",e.jsx(r.strong,{children:"10% at Degen up to 35% at Titan"}),"."]}),`
+`,e.jsxs(r.li,{children:["Your lifetime Credits and rank are ",e.jsx(r.strong,{children:"permanent"})," and never reset between seasons."]}),`
+`]}),`
+`,e.jsxs(r.p,{children:["Head to ",e.jsx(r.strong,{children:e.jsx(r.a,{href:"https://interstate.so",children:"Interstate.so"})})," to start earning, and read the ",e.jsx(r.a,{href:"/credits",children:"full Credits guide"})," for everything else."]})]})}function d(n={}){const{wrapper:r}={...t(),...n.components};return r?e.jsx(r,{...n,children:e.jsx(s,{...n})}):s(n)}export{d as default,i as frontmatter};

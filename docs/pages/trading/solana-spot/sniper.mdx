@@ -5,6 +5,10 @@ description: "Arm a buy that fires automatically when a new token launches match
 
 # Sniper
 
+::: warning Currently unavailable
+Arming a sniper (and the related "buy/sell on dev sell" orders) is **not available right now** — the app shows "Not available yet" if you try. Market-cap [limit orders](/trading/solana-spot/limit-orders) work. This page describes how the feature behaves once it returns.
+:::
+
 Pre-arm a buy that fires the moment a new token launches matching your criteria. Used for catching launches in the first seconds, before the token hits the trading terminal.
 
 ::: info Two things called "sniper" in Interstate
@@ -16,7 +20,7 @@ They are not the same thing. This page is about the first one.
 
 ## How to arm a sniper
 
-1. On [Pulse](https://app.interstate.so/pulse), click the **Snipe** action on the row of a token you want to target (or on the launch criteria you want to set).
+1. On [Pulse](https://interstate.trade/pulse), click the **Snipe** action on the row of a token you want to target (or on the launch criteria you want to set).
 2. The snipe modal opens.
 3. Fill in:
    - Buy amount (SOL)
@@ -29,7 +33,7 @@ They are not the same thing. This page is about the first one.
 
 Armed snipes run through a dedicated sniper execution path — separate from regular market orders and limit orders. The backend path is tuned for speed and retries, wired into the Raydium CPMM sniper flow with timeout handling.
 
-When the trigger condition is met, the buy fires. You see a result toast and the position shows up in [Portfolio](https://app.interstate.so/portfolio) like any other trade.
+When the trigger condition is met, the buy fires. You see a result toast and the position shows up in [Portfolio](https://interstate.trade/portfolio) like any other trade.
 
 ## Timing expectations
 

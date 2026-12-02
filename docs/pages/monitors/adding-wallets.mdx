@@ -5,14 +5,14 @@ description: "How to add, label, bulk-import, and remove wallets from your watch
 
 # Adding wallets
 
-You add wallets from the `/trackers` page under the **Wallet Tracker** tab. Changes apply instantly — the ingestor picks up newly added wallets within ~30 seconds.
+You add wallets from the `/trackers` page under the **Wallets** tab. Changes apply instantly — the ingestor picks up newly added wallets within ~30 seconds.
 
 ## Single add
 
 1. Click **Add Wallet**.
 2. Paste the address.
 3. (Optional) Set a **name** and an **emoji**.
-4. Choose the chain — Solana or Monad.
+4. Choose the chain — Solana, Ethereum, Base, BNB Chain or Robinhood Chain (the header chain switcher).
 5. Save.
 
 Interstate backfills roughly the last 10 transactions for the wallet so you have immediate history to scan.
@@ -27,7 +27,6 @@ Bulk import accepts up to **500 addresses in a single call**. Useful when migrat
 |---|---|
 | Max wallets per user, per chain | 500 |
 | Max addresses per bulk import | 500 |
-| Solana + Monad combined | 1000 (500 each) |
 
 Duplicate addresses **on the same chain** are rejected with a clear error. The same address on two different chains is allowed (they resolve to different wallets).
 
@@ -67,9 +66,9 @@ Removing a wallet stops new events from being associated with your watch list. P
 | Chain | Expected format |
 |---|---|
 | **Solana** | Base58 pubkey (32–44 characters). The trade page will reject malformed addresses. |
-| **Monad** | `0x…` EVM-style address (42 characters). |
+| **EVM chains** | `0x…` address (42 characters). |
 
-Addresses are stored case-sensitively on Solana and case-insensitively on Monad (per EVM convention).
+Addresses are stored case-sensitively on Solana and case-insensitively on EVM chains (per EVM convention).
 
 ## Troubleshooting
 
@@ -82,7 +81,7 @@ You are at the 500-per-chain cap. Remove some wallets before adding more.
 **New wallet shows no activity.**
 Give it ~30 seconds for the ingestor to pick it up, then check history — the backfill typically fills in within a minute.
 
-**Solana address entered on Monad tab (or vice versa).**
+**Solana address entered on an EVM chain (or vice versa).**
 Switch chains. The watch list is per-chain.
 
 ## What to read next

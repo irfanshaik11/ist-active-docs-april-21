@@ -1,44 +1,38 @@
 ---
 title: "Discover"
-description: "Discover is Interstate's tab-based token browser — Trending, New Pairs, DEX, and Live."
+description: "Discover (the Trending tab) is Interstate's tab-based token browser — Trending, New Pairs, Gainers, and Top."
 ---
 
 # Discover
 
-Discover is the tab-based token browser at [app.interstate.so/discover](https://app.interstate.so/discover) and as an in-app popout panel. It complements [Pulse](/discovery/pulse): where Pulse is a live launchpad stream, Discover groups tokens into curated lists you can sort and scan.
+Discover is the tab-based token browser — the **Trending** tab in the app's top navigation, at [interstate.trade/discover](https://interstate.trade/discover). It complements [Pulse](/discovery/pulse) (the **Trenches** tab): where Trenches is a live launchpad stream, Trending groups tokens into ranked lists you can sort and scan.
 
 ## Tabs
 
-| Tab | What it shows | Source | Status |
-|---|---|---|---|
-| **Trending** | Tokens ranked by internal momentum score across 5m / 1h / 6h | Volume, tx count, price change, volume growth | Live |
-| **New Pairs** | Newly listed pairs across supported DEXes | DEX indexers | Live |
-| **DEX** | DexScreener's trending list | DexScreener scrape, 60 s poll | Live |
-| **Live** | Real-time new-token launches | PumpPortal WebSocket | Live |
-| **Surge** | Tokens with unusual volume spikes | — | **Coming soon** |
-| **xStocks** | Synthetic stock tokens | — | **Disabled** |
+| Tab | What it shows | Chains |
+|---|---|---|
+| **Trending** | Tokens ranked by Interstate's trending score. Opens on the 1h window. | All chains |
+| **New Pairs** | Newly created pairs | All chains |
+| **Gainers** | The same ranked data, sorted by 1h price change with stricter default filters | Solana, Base |
+| **Top** | The same ranked data, sorted by 30m volume | Solana, Base |
 
-The **Surge** tab is a placeholder — no live data is rendered. The **xStocks** tab is disabled in the UI. Do not rely on either until they ship.
+Time windows on the ranked tabs: **1m**, **5m**, **30m**, **1h**.
+
+::: info Removed tabs
+The old **DEX** (DexScreener) tab has been removed on every chain, and the **Live** (pump.fun live launches) tab is currently hidden. Tokenized stocks moved to their own **Stocks** page.
+:::
 
 ## Trending
 
-Trending is Interstate's own momentum ranking. It combines volume, transaction count, price change, and volume growth over a short window into a single score, and publishes three ranked lists: **5m**, **1h**, **6h**. Rankings update in real time over WebSocket as scores change.
-
-See [Trending](/discovery/trending) for weights, timeframes, and the blacklist that keeps wrapped SOL and known spam out of results.
+Trending is Interstate's own ranking. See [Trending](/discovery/trending) for how it works.
 
 ## New Pairs
 
-New Pairs surfaces tokens with freshly created DEX pools. Useful for catching tokens that have just migrated off a launchpad or launched directly on Raydium / Meteora without a bonding curve.
+New Pairs surfaces tokens with freshly created DEX pools. Useful for catching tokens that have just migrated off a launchpad or launched directly on a DEX without a bonding curve.
 
-## DEX (DexScreener)
+## Multiple chains at once
 
-The DEX tab mirrors DexScreener's own trending list. This is a **separate source** from the internal Trending tab — Interstate scrapes DexScreener's trending page every 60 seconds and serves the results across M5 / H1 / H6 / H24 timeframes. Use it when you want cross-tool consensus; use internal [Trending](/discovery/trending) when you want Interstate's fresh ranking.
-
-See [DexScreener trending](/discovery/dexscreener-trending) for details on the data and timeframes.
-
-## Live
-
-Live streams new-token launches in real time from PumpPortal's WebSocket. The connection is opened only when the tab is selected — so it doesn't consume bandwidth when you're elsewhere in the app. Use it as a firehose for brand-new launches alongside Pulse.
+Pick several chains in the chain switcher and the Trending, Gainers and Top tabs merge those chains' ranked lists into one board. Each row links to and buys on its own chain. New Pairs shows the first selected chain.
 
 ## Every row supports
 
@@ -49,23 +43,18 @@ Live streams new-token launches in real time from PumpPortal's WebSocket. The co
 
 ## Chain
 
-Discover defaults to Solana. You can switch to Monad via the chain switcher in the header.
-
-::: info Monad on Discover
-Monad exposes only Trending and New Pairs. DEX, Live, Surge, and xStocks are not available on Monad.
-:::
+Discover defaults to Solana. Switch chains — Ethereum, Base, BNB Chain, Robinhood Chain and other EVM chains — from the chain switcher in the header. Chains other than Solana and Base show only Trending and New Pairs.
 
 ## Discover vs Pulse — when to use which
 
 | Use Discover when | Use Pulse when |
 |---|---|
-| You want ranked lists (best momentum, newest pairs, DexScreener's view) | You want the live launchpad feed in real time |
+| You want ranked lists (trending, newest pairs, gainers, top volume) | You want the live launchpad feed in real time |
 | You're hunting for tokens beyond the launchpads | You're trading tokens as they graduate bonding curves |
-| You're comparing your ranking to DexScreener's | You need sub-50 ms notification of migrations |
+| You want to scan several chains at once | You need fast notification of migrations |
 
 ## What to read next
 
 - [Trending](/discovery/trending) — how the internal rank is computed
-- [DexScreener trending](/discovery/dexscreener-trending) — separate scraped source
 - [Pulse](/discovery/pulse) — launchpad-first live feed
 - [Token search](/discovery/token-search) — go straight to a specific token

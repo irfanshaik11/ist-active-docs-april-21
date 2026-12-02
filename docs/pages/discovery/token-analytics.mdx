@@ -1,66 +1,75 @@
 ---
 title: "Token analytics"
-description: "The safety panel on every Solana trade page — sniper %, bundler %, insider %, holder concentration, whale / shark / shrimp breakdown."
+description: "The Token Info section on every token page — top 10, dev, sniper, insider and bundler shares, LP burned, holders, token security, wallet classes and dev wallet stats."
 ---
 
 # Token analytics
 
-Every Solana token on Interstate ships with a safety panel on its trade page. The same signals are surfaced as colored bar indicators on [Pulse](/discovery/pulse) and [Discover](/discovery/discover-tabs) rows, so you can scan risk before clicking through.
+Every token page has a **Token Info** section with the token's risk figures. The same signals show as colour-coded chips on [Pulse](/discovery/pulse) cards and in the **Token Info** column on [Discover](/discovery/discover-tabs), so you can scan risk before you open a token.
 
-## The metrics
+For what each chip and badge means across the app, see [Markers](/discovery/markers).
 
-| Metric | What it means | Why it matters |
-|---|---|---|
-| **Sniper %** | Supply held by wallets that bought in the first seconds after launch | High values mean a small group accumulated early and can dump hard. |
-| **Bundler %** | Supply held by wallets bundled into the same block at launch | Bundling is coordinated buying, often used to capture supply cheaply. See [Bundle checker](/discovery/bundle-checker). |
-| **Insider %** | Supply held by wallets connected to the deployer | Concentration among deployer-linked wallets is a common rug pattern. |
-| **Dev %** | Supply held by the deployer wallet | If the deployer still holds a large share, they can dump on you. |
-| **Top-10 holder %** | Share of supply held by the 10 largest wallets | High concentration = coordinated dump risk. |
-| **Total holders** | Distinct addresses holding any amount | A rough proxy for distribution. Growing holder count is a healthier signal than flat. |
+## Open Token Info
 
-Each metric is recomputed on every trade — you don't wait for a scheduled refresh.
+Token Info is open by default on the token page. Click **Token Info** to collapse or expand it. Click the refresh icon beside it to reload the figures.
 
-## Whale / shark / shrimp breakdown
+Hover any tile to see what it measures.
 
-Holders are also grouped by size tier so you can see distribution at a glance:
+## The tiles
 
-| Tier | Definition |
+| Tile | What it shows |
 |---|---|
-| **Whale** | Large holder by token value |
-| **Shark** | Mid-sized holder |
-| **Shrimp** | Small holder |
+| **Top 10 H.** | Share of supply held by the 10 largest holders. |
+| **Dev H.** | Share of supply held by the token's creator. Hover for the dev wallet, what the dev bought and sold, their balance, where the wallet was funded from, and when. |
+| **Snipers H. (n)** | Share of supply held by wallets that bought in the first blocks, and how many there are. Hover for the token's first buyers: who still holds, bought more, sold part or sold all. |
+| **Insiders (n)** | Share of supply held by insider wallets, and how many there are. |
+| **Bundlers (n)** | Share of supply held by bundled buyers, and how many there are. See [Bundle checker](/discovery/bundle-checker). |
+| **LP Burned** | Share of the pool's liquidity burned or locked. A lock that ends shows when it unlocks. |
+| **Holders** | Wallets holding the token. A `+` means the count is a lower bound. |
+| **Pro Traders** | Holders that trade through a terminal or bot. |
+| **Dex Paid** | Whether a DEX Screener profile was paid for, and the total spent. |
+| **KOL H.** | Share of supply held by tracked KOL (influencer) wallets. |
+| **NoMint**, **Blacklist**, **Tax** | Token security checks. See [Markers](/discovery/markers#token-security). |
+| **Fresh**, **FOMO**, **Bot Degen**, **Smart**, **Bluechip** | Wallet classes holding or trading the token. Each shows only when Interstate has a figure. Smart and Bluechip show only when above 0. |
+| **Dev Bal.**, **Dev Age**, **Dev Wallets** | The dev wallet's balance, its age, and the dev's wallets. |
+| **Fee** | The pool's trading fee. This is not a token tax. |
 
-A healthy chart of holder distribution has many shrimp and sharks with a small, stable whale tail. A top-heavy distribution with few but huge whales is a common dump risk.
+A tile with no figure reads **—**. A dash means "not known". It never means zero.
 
-## Where you see this data
+On Solana, a yellow warning appears under the tiles when the token uses a risky Token-2022 extension, such as a permanent delegate or a transfer fee. See [Markers](/discovery/markers#token-2022-warnings-solana-token-page).
 
-- **Trade page right panel** — full breakdown with numbers and tiers
-- **Pulse rows** — inline safety bars (sniper / bundler / insider / dev)
-- **Discover rows** — same inline bars on Trending / New Pairs / DEX / Live
+## Where you see these signals
 
-The inline bars are a quick-scan signal. For the full numbers, open the trade page.
+- **Token page** — the full Token Info section, with exact figures.
+- **Pulse cards** — chips for top 10, dev, insider, sniper and bundler shares, plus NoMint, Blacklist and Tax on Solana.
+- **Discover rows** — a Token Info grid on the Trending and New Pairs boards: top 10, dev, insiders, bundlers, phishing, snipers, DEX paid and bot degen.
+- **Search results** — snipers, bundled and top 10 shares, plus warnings such as **Honeypot** and **Copycat**. See [Token search](/discovery/token-search).
 
-## How to read these numbers
+## How to read the colours
 
-There is no universal threshold for "safe" — it depends on the token's stage and your risk tolerance. Some heuristics:
+On Pulse, Discover and search, a holder-share chip is green at or below its line and red above it:
 
-- **Dev % above 5–10%** is a yellow flag. The deployer still has meaningful sell pressure.
-- **Sniper % above 20%** on a fresh launch suggests a coordinated entry that could unwind fast.
-- **Top-10 % above 40–50%** combined with high sniper or bundler % is a rug / dump profile.
-- **Low holder counts** (under a few hundred) on a high-market-cap token is a distribution red flag.
+| Share | Red above |
+|---|---|
+| Top 10 holders | 40% |
+| Dev holding | 5% |
+| Insiders | 10% |
+| Snipers | 3% |
+| Bundlers | 5% |
 
-These are signals, not verdicts. Combine with chart behavior, [top traders](/discovery/top-traders-holders), and [duplicate-image detection](/discovery/duplicate-image-detection) before trading.
+These are signals, not verdicts. Combine them with chart behaviour, [top traders](/discovery/top-traders-holders) and [duplicate-image detection](/discovery/duplicate-image-detection) before you trade.
 
 ## Coverage
 
 | Chain | Coverage |
 |---|---|
-| **Solana** | Full — all metrics above |
-| **Monad** | Partial — holder and top-trader data available; some safety signals may be missing |
+| **Solana** | Full Token Info section. |
+| **BNB Chain, Base, Ethereum, Robinhood** | Token Info section with Top 10 H., Dev H., Snipers H., Insiders, Bundlers, KOL H., LP Burned, NoMint, Blacklist, Tax, the wallet classes and the dev wallet tiles. NoMint and Blacklist read the contract's owner and blacklist functions. |
 
 ## Related pages
 
-- [Bundle checker](/discovery/bundle-checker) — how bundle % is detected and what makes Interstate's signal different
-- [Duplicate-image detection](/discovery/duplicate-image-detection) — logo-reuse rug signal
-- [Top traders and holders](/discovery/top-traders-holders) — who's making money on the token
-- [Your first trade](/getting-started/first-trade) — where these metrics live in the trade flow
+- [Markers](/discovery/markers) — every chip and badge, with its meaning
+- [Bundle checker](/discovery/bundle-checker) — how bundles are detected
+- [Duplicate-image detection](/discovery/duplicate-image-detection) — reused logos and same-name tokens
+- [Top traders and holders](/discovery/top-traders-holders) — who is making money on the token
+- [Your first trade](/getting-started/first-trade) — where these figures sit in the trade flow

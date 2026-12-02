@@ -11,16 +11,16 @@ Interstate handles this transparently.
 
 ## The Migrated column on Pulse
 
-[Pulse](https://app.interstate.so/pulse) has three columns:
+[Trenches (Pulse)](https://interstate.trade/pulse) has three columns:
 
 | Column | What's in it |
 |---|---|
 | **New** | Freshly launched tokens |
-| **Final Stretch** | Tokens near their graduation threshold |
+| **Soon** | Tokens near their graduation threshold (formerly "Final Stretch") |
 | **Migrated** | Tokens whose pool has graduated |
 
 ::: info Migration is an event, not a percentage
-A token enters the **Migrated** column only after the on-chain migration event is detected by the indexer. The "Final Stretch" threshold at 80% is a progress signal — it does not mean the token has migrated. Use the column the token is actually in.
+A token enters the **Migrated** column only after the on-chain migration event is detected by the indexer. The **Soon** column threshold is a progress signal — it does not mean the token has migrated. Use the column the token is actually in.
 :::
 
 ## Quick-buy on migrated tokens
@@ -60,7 +60,7 @@ The watchlist quick-buy **re-verifies the live pool address before transacting**
 
 - Price on the trade page looks frozen — chart isn't updating
 - A sell attempt returns a graduated-pool error
-- The token disappeared from the New or Final Stretch column
+- The token disappeared from the New or Soon column
 
 Refresh the page. If the token migrated, it will show up in the Migrated column with the new pool wired up.
 

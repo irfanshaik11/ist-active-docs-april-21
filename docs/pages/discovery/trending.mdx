@@ -1,11 +1,11 @@
 ---
 title: "Trending"
-description: "How Interstate ranks trending Solana tokens — weights, timeframes, and the blacklist."
+description: "How Interstate ranks trending tokens — weights, time windows, and the blacklist."
 ---
 
 # Trending
 
-The Trending tab on [Discover](/discovery/discover-tabs) is Interstate's own momentum ranking. It combines several live trading signals into a single score and publishes three ranked lists: **5 minutes**, **1 hour**, **6 hours**.
+The Trending tab on [Discover](/discovery/discover-tabs) is Interstate's own momentum ranking. It combines several live trading signals into a single score. You can view the ranking over four windows: **1 minute**, **5 minutes**, **30 minutes** and **1 hour** (the default).
 
 ## Score weights
 
@@ -20,17 +20,18 @@ Every ranked token gets a score computed from the following signals:
 
 Volume dominates. Raw traded USD matters more than anything else in the score. Transaction count and price change pull similar weight — a token that's moving with many distinct trades ranks higher than a token with the same volume in a handful of large trades. Volume growth is the smallest factor but it's what separates "big" from "accelerating."
 
-## Three timeframes
+## Time windows
 
-Although the score is computed from a 5-minute window, the ranked output is published across three timeframes:
+The ranked lists can be viewed over four windows:
 
 | Timeframe | Use it for |
 |---|---|
+| **1m** | The very latest moves. |
 | **5m** | Hottest right now. Short-lived pumps, fresh momentum. |
-| **1h** | Consistent runners. Tokens that have been moving for a while. |
-| **6h** | Sustained trends. Tokens with durable volume over hours. |
+| **30m** | Runners that have held up for a while. |
+| **1h** | Consistent runners. The default window. |
 
-Switching timeframes changes which tokens are near the top. A token can rank #1 on 5m and not appear on 6h, and vice versa.
+Switching timeframes changes which tokens are near the top. A token can rank #1 on 5m and not appear on 1h, and vice versa.
 
 ## Why one token outranks another
 
@@ -61,22 +62,17 @@ A hardcoded blacklist removes:
 
 Blacklist results never appear in Trending, regardless of score.
 
-## Trending vs DexScreener's DEX tab
-
-Trending is Interstate's **internal** ranking. The **DEX** tab on Discover pulls from DexScreener's trending page — a separate scrape, different methodology, 60-second cadence. Use them together for consensus. See [DexScreener trending](/discovery/dexscreener-trending).
-
 ## Working from Trending
 
 Typical flow:
 
-1. Pick a timeframe (**5m** for scalps, **1h** for swings, **6h** for sustained moves).
+1. Pick a window (**1m**/**5m** for scalps, **30m**/**1h** for runners).
 2. Scan the top rows for names, safety indicators, and recent price moves.
 3. Click a row to open the full [trade page](/getting-started/first-trade) — chart, analytics panel, trade history.
 4. Quick-buy directly from the row using your active [preset](/trading/solana-spot/quick-buy-presets) if you don't need a chart.
 
 ## What to read next
 
-- [DexScreener trending](/discovery/dexscreener-trending) — separate external source
 - [Token analytics](/discovery/token-analytics) — the safety signals on each row
 - [OHLC charts](/discovery/ohlc-charts) — the chart you see after clicking a row
 - [Market orders](/trading/solana-spot/market-orders) — executing the buy

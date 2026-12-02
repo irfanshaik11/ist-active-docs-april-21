@@ -1,92 +1,41 @@
 ---
-title: "Limit orders in the bot — view and cancel"
-description: "The Interstate bot lets you view and cancel existing limit orders. Order creation is web app only."
+title: "Orders: limit buy, take profit, stop loss"
+description: "Place, view and cancel Solana limit orders from @tradeonInterstateBot."
 ---
 
-# Limit orders in the bot
+# Orders: limit buy, take profit, stop loss
 
-The bot can **view** and **cancel** limit orders. It cannot create them.
+From the bot you can place three kinds of order on a Solana token. Each one triggers on the token's market cap.
 
-> **Create limit orders on the web app.** Use [app.interstate.so](https://app.interstate.so) → the token's trade panel → Limit tab. See [Limit orders (trading)](/trading/solana-spot/limit-orders). Any orders you create there show up in the bot under `/limit`.
+| Order | What it does |
+|---|---|
+| **Limit buy** | Buys an amount of SOL's worth when the market cap reaches your target. |
+| **Take profit** | Sells a share of your holding when the market cap rises to your target. |
+| **Stop loss** | Sells a share of your holding when the market cap falls to your target. |
 
-This is the single biggest gap between the bot and the web app. The rest of the limit-order surface — market-cap triggers, pending vs active, cancel from mobile — works the same way across both.
+These are the same limit orders as on the web app. See [Limit orders](/trading/solana-spot/limit-orders).
 
-## `/limit`
+## Place an order
 
-```
-/limit
-```
+1. Paste the token's contract address in your chat with the bot.
+2. On the trade card, tap **📊 Limit · TP/SL**. An Interstate window opens. Sign in if it asks.
+3. Pick **Limit buy**, **Take profit** or **Stop loss**.
+4. Set the **Target market cap**. Type a value, or tap a preset:
+   - Limit buy: -20%, -40%, -60% from now.
+   - Take profit: +50%, +100%, +300% from now.
+   - Stop loss: -20%, -35%, -50% from now.
+5. Pick the size. For a limit buy, **Spend** 0.1, 0.5 or 1 SOL. For take profit or stop loss, **Sell** 25%, 50% or 100%.
+6. Tap the place button, for example **Place take profit at $2.0M**. The window shows the steps, then confirms, for example `Take profit set at $2.0M market cap.`
 
-Bot replies with your active and pending limit orders:
+A take profit's target must be above the current market cap. A stop loss's target must be below it. The target can't be within 0.5% of the current market cap.
 
-```
-Your limit orders
+## See and cancel your orders
 
-1. BUY  <SYMBOL_A>  at MC $2.0M   0.5 SOL   [ Cancel ]
-2. SELL <SYMBOL_B>  at MC $15M    50%       [ Cancel ]
-3. BUY  <SYMBOL_C>  at MC $800K   0.25 SOL  [ Cancel ]
-
-[ Refresh ]
-```
-
-Each row shows:
-
-- **Side** — BUY or SELL.
-- **Token symbol**.
-- **Trigger market cap** — the order fires when the token crosses this market-cap threshold. Interstate limit orders are market-cap triggered, not price triggered.
-- **Amount** — SOL for buys, percentage of position for sells.
-- **Cancel** button — sends `limit:cancel:<id>`.
-
-## Cancel an order
-
-Tap **Cancel** on the row. The bot confirms:
-
-```
-Limit order cancelled.
-```
-
-The list refreshes. If the cancel failed (order already filled, or transient backend issue) you'll see:
-
-```
-Could not cancel order. Please try again.
-```
-
-Retry, or refresh the list — if the order already filled it will no longer show.
-
-## Menu entry
-
-You can also reach `/limit` via the main-menu **Limit Orders** button (callback `menu:limit`). Same list.
-
-## No orders?
-
-```
-You have no active limit orders.
-
-Create limit orders on app.interstate.so — the bot will show them here once created.
-```
-
-Head to the web app to create one.
-
-## What you will not see in the bot
-
-- **Creation UI.** There is no `/limit create` command, no inline keyboard for placing a new order, no "Set trigger" flow. Creation is web-only today.
-- **Order detail view.** Tapping an order row does not open a detail screen — only the inline **Cancel** button is wired. A detail view may arrive in a future release.
-- **Bonding-curve-percent triggers.** Limit orders use market-cap thresholds, not bonding-curve percent. (This also applies on the web app — the bonding-curve trigger is not usable today.)
-
-## Trigger latency
-
-Market-cap triggers check on the order of seconds, not milliseconds. For fast-moving tokens, price can overshoot the trigger before the order lands. This is the same behavior as the web app — see [Limit orders (trading)](/trading/solana-spot/limit-orders) for the full mechanics.
-
-## Errors you may see
-
-- `Could not load limit orders.` — brief backend outage. Retry.
-- `Could not cancel order. Please try again.` — retry, or refresh; if the order already filled it will drop off the list.
-- `Please run /start first.` — 7-day session expired.
-
-Full list: [Error messages](/telegram-bot/error-messages).
+1. Tap **⏱️ Orders** on the home screen. The window lists **Your open orders**.
+   - From a token's **📊 Limit · TP/SL** button, the list shows only that token's orders.
+2. Tap **Cancel** next to an order to cancel it.
 
 ## What to read next
 
-- [Create limit orders on the web app](/trading/solana-spot/limit-orders)
-- [Portfolio and trade history](/telegram-bot/portfolio-assets)
-- [Settings — slippage and tips](/telegram-bot/settings)
+- [Buy from a token card](/telegram-bot/quick-buy-paste-ca)
+- [Limit orders on the web app](/trading/solana-spot/limit-orders)

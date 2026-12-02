@@ -5,6 +5,10 @@ description: "Pre-arm a buy that fires automatically when a new Solana token mat
 
 # Sniper
 
+::: warning Currently unavailable
+Arming a sniper (and the related "buy/sell on dev sell" orders) is **not available right now** — the app shows "Not available yet" if you try. Market-cap [limit orders](/trading/solana-spot/limit-orders) work. This page describes how the feature behaves once it returns.
+:::
+
 Sniper lets you pre-arm a buy that fires automatically when a new token matching your criteria launches. You configure it once; the backend executes when the condition is met.
 
 Solana only. Available from the [Pulse](/discovery/pulse) feed.
@@ -57,7 +61,7 @@ Sniper bypasses the usual "open the trade page, review, buy" flow. Treat it acco
 - **Know your wallet balance.** A fire that can't pay gas will just fail; a fire that drains your wallet is on you.
 - **Use a reasonable buy amount.** Snipes fire fast and can fire on tokens you'd reject after inspection.
 - **Review [Token analytics](/discovery/token-analytics)** once the buy lands — sniper fires on launch, before safety metrics are mature.
-- **Manage exits.** Sniper doesn't sell for you. Check your position in [Portfolio](https://app.interstate.so/portfolio) and sell manually or set a limit.
+- **Manage exits.** Sniper doesn't sell for you. Check your position in [Portfolio](https://interstate.trade/portfolio) and sell manually or set a limit.
 
 ## Canceling or editing an armed snipe
 
@@ -67,8 +71,8 @@ Armed snipes are managed from the snipe modal. Opening it again shows the curren
 
 | Item | Status |
 |---|---|
-| Arm Sniper on Solana | Shipped |
-| Monad sniper | Not available |
+| Arm Sniper on Solana | Temporarily unavailable |
+| EVM chains | Not available |
 
 ## Troubleshooting
 
@@ -86,4 +90,4 @@ Tighten your criteria. Consider lowering the buy amount for sniper trades so mis
 - [Pulse](/discovery/pulse) — where sniper lives
 - [Token analytics](/discovery/token-analytics) — review what the sniper bought
 - [Your first trade](/getting-started/first-trade) — manual trade flow and settings
-- [Wallet Tracker overview](/monitors/wallet-tracker-overview) — watch-only monitoring, distinct from sniper
+- [Wallet Tracker overview](/monitors/wallet-tracker-overview) — wallet monitoring, distinct from sniper
