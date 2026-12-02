@@ -1,0 +1,31 @@
+import{u as i,j as e}from"./index-R9Jm-Ows.js";const a={title:"Fees",description:"Interstate fee schedule — trading fees, withdrawal fees, priority fees, and onramp fees."};function t(n){const r={a:"a",code:"code",div:"div",h1:"h1",h2:"h2",header:"header",li:"li",p:"p",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",ul:"ul",...i(),...n.components};return e.jsxs(e.Fragment,{children:[e.jsx(r.header,{children:e.jsxs(r.h1,{id:"fees",children:["Fees",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#fees",children:e.jsx(r.div,{"data-autolink-icon":!0})})]})}),`
+`,e.jsx(r.p,{children:"Every fee you pay on Interstate, in one place. No hidden charges."}),`
+`,e.jsxs(r.h2,{id:"trading-fees",children:["Trading fees",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#trading-fees",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(r.p,{children:["Interstate charges a platform fee of ",e.jsx(r.strong,{children:"1% of the trade's SOL value"})," on every Solana spot trade, applied at execution — you'll see it reflected in the trade preview before you confirm."]}),`
+`,e.jsxs(r.p,{children:["A portion of that fee is paid back to you as ",e.jsx(r.strong,{children:"SOL cashback"})," based on your Airdrop Genesis rank (10% → 35%). See the ",e.jsx(r.a,{href:"/arena/overview",children:"Airdrop Genesis overview"})," for the full cashback table."]}),`
+`,e.jsxs(r.h2,{id:"withdrawal-fees",children:["Withdrawal fees",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#withdrawal-fees",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(r.table,{children:[e.jsx(r.thead,{children:e.jsxs(r.tr,{children:[e.jsx(r.th,{children:"Chain"}),e.jsx(r.th,{children:"Fee"}),e.jsx(r.th,{children:"Notes"})]})}),e.jsxs(r.tbody,{children:[e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"Solana"}),e.jsx(r.td,{children:e.jsx(r.strong,{children:"0.0005 SOL"})}),e.jsx(r.td,{children:"Flat fee per withdrawal, network costs included"})]}),e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"EVM chains"}),e.jsx(r.td,{children:"Network gas"}),e.jsx(r.td,{children:"Paid in the chain's native coin"})]})]})]}),`
+`,e.jsx(r.p,{children:"Fees are charged from the withdrawing wallet's balance. If the balance can't cover the fee plus the requested amount, the withdrawal is rejected at pre-check."}),`
+`,e.jsx(r.p,{children:"You can fetch the current withdrawal fee from the app before initiating a withdrawal."}),`
+`,e.jsxs(r.h2,{id:"priority-fees-solana",children:["Priority fees (Solana)",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#priority-fees-solana",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(r.p,{children:["Priority fees are a ",e.jsx(r.strong,{children:"SOL tip to validators"})," to get your transaction included faster during congestion. They are ",e.jsx(r.strong,{children:"not Interstate revenue"})," — the SOL goes directly to the validator."]}),`
+`,e.jsxs(r.ul,{children:[`
+`,e.jsx(r.li,{children:"User-configurable per trade or in Quick-Buy presets"}),`
+`,e.jsxs(r.li,{children:[e.jsx(r.code,{children:"auto"})," mode sets the tip dynamically based on network conditions, capped by your ",e.jsx(r.code,{children:"maxFee"})," setting"]}),`
+`,e.jsx(r.li,{children:"Higher tip = better inclusion odds during heavy traffic"}),`
+`]}),`
+`,e.jsxs(r.h2,{id:"mev-tips-bribes",children:["MEV tips (bribes)",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#mev-tips-bribes",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsx(r.p,{children:"Optional additional SOL tip routed through Jito bundle submission or Nozomi to protect against front-running. Also not Interstate revenue — the tip goes to the block builder."}),`
+`,e.jsxs(r.p,{children:["MEV protection via Jito / Nozomi currently works for ",e.jsx(r.strong,{children:"imported local wallets only"}),". Turnkey-backed wallets fall back to standard RPC submission."]}),`
+`,e.jsxs(r.h2,{id:"onramp-fees",children:["Onramp fees",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#onramp-fees",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(r.p,{children:["Fiat-to-crypto onramps are provided by ",e.jsx(r.a,{href:"https://onramper.com/",children:"Onramper"}),". Fees depend on the selected partner, payment method, and region."]}),`
+`,e.jsxs(r.ul,{children:[`
+`,e.jsxs(r.li,{children:[e.jsx(r.strong,{children:"Coinbase integration"}),": up to ",e.jsx(r.strong,{children:"$500 / week with no KYC"})]}),`
+`,e.jsx(r.li,{children:"Other partners (card, bank transfer, Apple Pay, etc.) each publish their own fee schedule inside the Onramper flow before you confirm"}),`
+`]}),`
+`,e.jsx(r.p,{children:"Onramp fees are shown in the Onramper widget before purchase."}),`
+`,e.jsxs(r.h2,{id:"airdrop-genesis-cashback",children:["Airdrop Genesis cashback",e.jsx(r.a,{"aria-hidden":"true",tabIndex:"-1",href:"#airdrop-genesis-cashback",children:e.jsx(r.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsx(r.p,{children:"Every Solana spot trade earns SOL cashback on the platform fee:"}),`
+`,e.jsxs(r.table,{children:[e.jsx(r.thead,{children:e.jsxs(r.tr,{children:[e.jsx(r.th,{children:"Rank"}),e.jsx(r.th,{children:"Cashback"})]})}),e.jsxs(r.tbody,{children:[e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"Degen"}),e.jsx(r.td,{children:"10%"})]}),e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"Warrior"}),e.jsx(r.td,{children:"15%"})]}),e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"Gladiator"}),e.jsx(r.td,{children:"20%"})]}),e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"Commander"}),e.jsx(r.td,{children:"25%"})]}),e.jsxs(r.tr,{children:[e.jsx(r.td,{children:"Titan"}),e.jsx(r.td,{children:"35%"})]})]})]}),`
+`,e.jsxs(r.p,{children:["Cashback accumulates in your balance and can be claimed to your wallet once it's at least ",e.jsx(r.strong,{children:"0.005 SOL"}),", with a ",e.jsx(r.strong,{children:"5-minute cooldown"})," between claims. Claims are real on-chain SOL transfers, not a virtual balance."]}),`
+`,e.jsxs(r.p,{children:["See ",e.jsx(r.a,{href:"/arena/overview",children:"Airdrop Genesis overview"})," for how ranks work and how to climb them."]})]})}function d(n={}){const{wrapper:r}={...i(),...n.components};return r?e.jsx(r,{...n,children:e.jsx(t,{...n})}):t(n)}export{d as default,a as frontmatter};

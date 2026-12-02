@@ -1,75 +1,142 @@
 ---
 title: "Token search"
-description: "Global token search — find tokens by name, symbol, or contract address. Monad uses a separate endpoint."
+description: "Find any token by name, ticker or contract address across Solana, BNB Chain, Base, Ethereum, Robinhood and more EVM chains."
 ---
 
 # Token search
 
-Global search is the fastest way to jump to a specific token. Open it from the search icon in the header or via the keyboard shortcut.
+Search is the fastest way to jump to a token you already know. It searches every chain Interstate supports at once.
 
-## What you can search by
+## Open search
 
-| Input | Match type |
-|---|---|
-| **Name** | Substring or fuzzy match against token names |
-| **Symbol** | Substring match against tickers |
-| **Contract address** | Exact match — pastes load the token directly |
+To open search, do one of these:
 
-Paste a full contract address and Interstate resolves straight to the trade page. Typing a name or symbol returns a list of candidates you can click through.
+- Click the **Search** bar (the magnifier) in the header.
+- Press <kbd>/</kbd> on your keyboard. This works anywhere on the page, except while you are typing in a text field.
+
+To close search, press <kbd>Esc</kbd>.
+
+## Find a token
+
+To find a token:
+
+1. Open search.
+2. Type a name, ticker or contract address. The field says **Search by name, ticker or address**.
+3. Click a result to open its token page.
+
+When you paste, search runs right away. When you type, it waits until you pause.
+
+### Paste a contract address
+
+Pasting the contract address (CA) is the most precise way to search. Many tokens share a ticker. Only one has that address.
+
+You can paste:
+
+- A Solana address.
+- An EVM address (`0x...`).
+- A token link from a block explorer, DEX Screener or pump.fun. Search reads the address out of the link.
+- Text that contains an address, such as `CA: <address>` or a post copied from X.
+
+A `0x` address can exist on more than one EVM chain. Check the chain on each result before you trade.
+
+If no token matches an address, search tells you **This could be a wallet**. You can then scan it as a wallet instead. A token that was created moments ago may also not be indexed yet. Try again in a moment.
+
+## Choose chains
+
+The row at the top of search picks which chains to search. Every chain is selected the first time you open it.
+
+- **All** selects every chain.
+- Click a chain to hide or show it.
+- Shift-click a chain to search only that chain.
+
+Your choice is remembered in this browser.
+
+Search covers Solana, BNB Chain, Base, Ethereum and Robinhood, plus HyperEVM, Arbitrum, Avalanche, Monad, X Layer, Arc, Unichain, Ink, Plasma, MegaETH, Tempo, Stable and Elysium.
+
+Results are grouped by chain, so you can tell tokens with the same ticker apart.
 
 ## What each result shows
 
-- Name, symbol, logo
-- Contract address (shortened, click to copy)
-- Price and market cap
-- Chain indicator — **SOL** or **MONAD**
+| Item | What it means |
+|---|---|
+| Logo, ticker, name | The token. Hover the name or ticker to see it in full. |
+| Age | How old the token is. |
+| **MC** or **FDV** | Market cap. On EVM chains this is fully diluted value (FDV). The price shows beside it. |
+| **V 1h** / **V 24h** | Trading volume for the window you picked. |
+| **L** | Liquidity. Under $2K it is flagged as **Low liquidity**. |
+| **F** | Trading fees paid on the token, in the chain's native coin, when known. |
+| Badges | Short markers such as **Honeypot**, **Copycat**, tax, bonding progress and snipers / bundled / top 10 holder shares. See [Markers](/discovery/markers#search-only-warnings). |
+| Buy | Quick buy with the amount set at the top right of search. |
 
-Clicking a result opens the relevant [trade page](/getting-started/first-trade).
+A dash (—) means Interstate does not have that figure for the token. It never means zero.
 
-## Solana vs Monad
+A token on the 1h Trending board shows a flame and its rank (#1 to #25).
 
-Interstate searches both chains. Results are labeled with a chain indicator so you can tell them apart.
+## Sort and filter results
 
-Under the hood the two chains are searched through **separate endpoints** — Monad results don't share infrastructure with Solana results. You may see slightly different freshness and coverage between them:
+- **Sort by** — Smart sort (best match, the default), Time, Market cap, Volume or Liquidity. Click the active sort again to reverse it. Smart sort cannot be reversed.
+- **Volume** — switch the volume column between **1h** and **24h**. The default is 24h. When only Robinhood is selected, volume is always 24h.
+- **Launchpad chips** — when your current chain is Solana, show only **Pumpfun**, **Bonk** or **Bags** tokens.
 
-- **Solana** — broad coverage across all indexed launchpads and DEXes
-- **Monad** — narrower coverage; tokens appear once Interstate has indexed them
+## Hide or block tokens
 
-If a Monad token is very new, it may take a few seconds to appear in search after first trade.
+Each result has a **Hide or block** menu. You can:
 
-## Pasting a contract address
+- Hide the token.
+- Block its dev, which hides that creator's tokens.
+- Block its X account.
 
-Pasting a full contract address is the fastest path:
+When results are hidden, a **Show N hidden** button appears. Turn it on to see hidden rows, dimmed, and unhide them from the same menu.
 
-- **Solana (base58)** — 32–44 character address
-- **Monad (EVM 0x...)** — 42-character hex address
+## More actions on a result
 
-Interstate auto-detects the chain from the address format. You don't pick Solana vs Monad manually.
+- **Search options** — search X for the address or the name, search Google for the name, or open the token on DEX Screener.
+- **Copy trade link** — copy a link to the token page.
+- **View on pump.fun** — for pump.fun tokens.
 
-If the address is valid but Interstate has no record of the token yet, you'll see a "not found" result. Try again in a moment — fresh launches sometimes need a few seconds to index.
+## Recent searches
 
-## Search vs Discover vs Pulse
+With the box empty, search shows **Recent searches**: the tokens you opened from search, newest first, on the selected chains.
+
+- **Visited tokens** — include tokens you opened another way, such as from Pulse or a link. On by default.
+- **Clear all** — clear your history.
+- Click **Remove from history** (×) on a row to remove one token.
+
+Recent searches are kept in this browser, up to 10 per chain.
+
+If you have no history yet, search shows tokens trending now instead.
+
+## Wallets in search
+
+Search also matches wallets. Type a KOL's name or a wallet address, and a **Wallets** section shows KOLs and the wallets you track. Click one to open it in the wallet scanner.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| <kbd>/</kbd> | Open search |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Move through results |
+| <kbd>Enter</kbd> | Open the highlighted token |
+| <kbd>Esc</kbd> | Close search |
+
+Cmd-click, Ctrl-click or middle-click a result to open it in a new tab.
+
+## Search, Pulse or Discover?
 
 | Use **search** when | Use **Pulse** when | Use **Discover** when |
 |---|---|---|
-| You already know the token | You want the live launchpad stream | You want ranked lists |
-| You have a contract address in hand | You're hunting brand-new tokens | You're comparing trending tokens |
-
-Search is a precision tool. Pulse and Discover are exploration tools.
-
-## Image search
-
-Separate from name/symbol/CA search, Interstate has an **image-search widget** — paste or upload a logo image to find tokens with matching or similar images. Useful when a CA isn't handy. See [Duplicate-image detection](/discovery/duplicate-image-detection).
+| You know the token | You want the live launchpad feed | You want ranked lists |
+| You have a contract address | You hunt brand-new tokens | You compare trending tokens |
 
 ## Tips
 
-- **Copy-paste from Twitter / X.** Most alpha tweets include a CA. Paste it directly — faster than typing a symbol that could collide with dozens of tokens.
-- **Check the chain indicator.** A Solana token and a Monad token can share the same symbol. The chain badge prevents mistakes.
-- **Star from the search result.** You can add a result to your [Watchlist](/discovery/watchlist) without opening the trade page.
+- **Paste the CA from the post.** It is faster than typing a ticker that dozens of tokens share.
+- **Watch for Copycat and Likely spam.** These badges mark tokens that copy another token's ticker, image or address. See [Markers](/discovery/markers#search-only-warnings).
+- **Check the chain.** Tokens on different chains can share a ticker.
 
 ## Related pages
 
+- [Markers](/discovery/markers) — what every badge and chip means
 - [Pulse](/discovery/pulse) — live launchpad feed
 - [Discover tabs](/discovery/discover-tabs) — ranked lists
-- [Watchlist](/discovery/watchlist) — pin tokens after finding them
-- [Duplicate-image detection](/discovery/duplicate-image-detection) — search by image
+- [Watchlist](/discovery/watchlist) — pin tokens after you find them

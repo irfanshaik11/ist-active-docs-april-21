@@ -1,94 +1,47 @@
 ---
-title: "Wallet import & export"
-description: "Export your Turnkey-backed private key via encrypted iframe. Import an existing Solana or EVM wallet to trade from. Required for real MEV routing on Solana."
+title: "Wallet export & import"
+description: "Export the recovery phrase or private key of an Interstate wallet so you can use it in another wallet app. Importing wallets is not available right now."
 ---
 
-# Wallet import & export
+# Wallet export & import
 
-Interstate's default wallet is custodial-in-form, non-custodial-in-fact: every account has a Turnkey-backed wallet where private keys are generated and held inside a secure enclave. You can **export** that key to use outside Interstate, or **import** an existing wallet and trade from it inside Interstate.
+Every Interstate wallet is yours. You can export its secret and use the same addresses in another wallet app, such as Phantom or MetaMask.
 
-## Export a Turnkey wallet
+::: danger Keep your key secret
+Your recovery phrase or private key gives complete control of the wallet and everything in it. Anyone who sees it can take your funds.
 
-### How the export is safe
-
-Private keys never leave the Turnkey enclave in plaintext.
-
-Export goes through an **encrypted iframe hosted at `export.turnkey.com`**. Your browser creates an ephemeral keypair, the enclave encrypts the private key to your browser's key, and only your browser can decrypt. Interstate's servers never see the unencrypted key. Neither does Turnkey outside the enclave.
-
-### Steps
-
-1. Account settings → **Export wallet**
-2. Acknowledge the prompt (you must confirm you're aware of the risks)
-3. The export iframe loads at `export.turnkey.com`
-4. The key is decrypted locally in your browser
-5. Copy it to a password manager or seed-phrase backup
-
-::: danger Handle the exported key offline
-Once you've exported, the key exists outside Turnkey. Anyone who sees it controls the wallet. Don't paste it into random sites, don't store it in cloud notes, don't put it in a browser bookmark. Prefer a hardware wallet or an encrypted vault.
+- Never share it with anyone, including anyone who says they are Interstate support. We will never ask for it.
+- Never paste it into a website, chat or form.
+- Store it offline or in a password manager. Don't keep it in screenshots, notes apps or email.
 :::
+
+## Export a wallet
+
+To export a wallet:
+
+1. Go to [Portfolio](https://interstate.trade/portfolio) and open the **Wallets** tab.
+2. Find the wallet you want and click **Export** on its row.
+3. Click **Reveal private key**.
+4. If you are asked to confirm it's you, use the same method you signed in with. For Google, sign in with Google again. For a browser wallet, pick that same wallet and approve the request. If your session has expired, click **Sign in to continue** first.
+5. Your secret appears in a secure frame. Write it down or save it in a password manager.
+6. Click **I've saved it**, then **Close**.
+
+You can also click your account in the header and choose **Export wallet**. To export a particular wallet, use the **Wallets** tab, where each wallet has its own **Export** button.
+
+## How export stays private
+
+Your secret is shown inside a secure frame served by our wallet provider, Turnkey. It is encrypted for your browser and decrypted only there. Interstate's servers never see it.
+
+Because the secret only appears in that frame, you can't copy it into the Interstate page. That is on purpose.
+
+To see it again later, run the export again.
 
 ## Import a wallet
 
-Two import flows, chain-specific.
+Importing an existing wallet into Interstate is not available right now. To trade with funds from another wallet, send them to your Interstate wallet instead. See [Deposits](/funding/deposits).
 
-### Import a Solana wallet
+## What to read next
 
-Account settings → **Import wallet** → **Solana**.
-
-Supported inputs:
-
-- 64-byte Ed25519 private key (base58)
-- 12 / 24-word mnemonic (BIP-39, standard Solana derivation)
-
-Once imported, the wallet appears in your [wallet switcher](/funding/multi-wallet-management) alongside your Turnkey wallets.
-
-### Import an EVM wallet
-
-Account settings → **Import wallet** → **EVM** (for Monad).
-
-Supported inputs:
-
-- 32-byte hex private key (`0x...`)
-- 12 / 24-word mnemonic (BIP-39, standard EVM derivation path)
-
-The imported EVM wallet covers Monad trading.
-
-## Why you might import
-
-### MEV protection on Solana
-
-This is the most concrete reason. Interstate's MEV protection routes trades through **Jito** bundles and **Nozomi** forwarders — but **only for imported local wallets**. Turnkey wallets silently fall back to standard RPC, regardless of the MEV mode you select.
-
-If you want actual sandwich and front-run protection on large trades, import a local Solana wallet and trade from it. See [MEV protection](/trading/mev-protection).
-
-### Trading with an existing bankroll
-
-You already have a funded Solana wallet — no need to move funds through an onramp or external transfer. Import and trade.
-
-### External tool compatibility
-
-A wallet you own in a browser extension (Phantom, Backpack, MetaMask) or hardware wallet can be imported, letting you use the same address inside Interstate and outside. Note: importing copies the key into Turnkey's enclave for signing; for hardware-wallet-only custody, don't import — use the wallet externally and deposit SOL to Interstate when you want to trade inside.
-
-### Splitting strategy across wallets
-
-Pair imported wallets with Turnkey wallets for [multi-wallet trading](/funding/multi-wallet-trading) — imported wallets get MEV routing; Turnkey wallets don't. The parent trade still executes, but you choose where MEV protection actually lands.
-
-## Security notes on import
-
-- **You are pasting a private key into an iframe.** The iframe is served by Turnkey (`export.turnkey.com` equivalent import endpoints). Confirm the origin in the address bar before pasting.
-- **Delete clipboard history after pasting.** Some clipboard managers retain copied text.
-- **Imported keys are stored in Turnkey's enclave.** After import, they have the same HSM protection as a generated Turnkey wallet — but the key existed before you imported, so prior exposure is on you.
-- See [Turnkey wallet security](/account/turnkey-wallet-security) for the underlying model.
-
-## Can't I just use Phantom with Interstate?
-
-Phantom and MetaMask **login** is supported for authentication — connecting your wallet to sign in. That's separate from importing the key into Turnkey. The **login** flow authenticates the user but does not put the key in Turnkey; trading still happens through signed messages from the external wallet. Import, by contrast, brings the key into Interstate's signing path.
-
-If your goal is "don't put my key on Interstate's servers," use Phantom/MetaMask login instead of import. If your goal is "one flow that covers MEV routing and multi-wallet splitting," import.
-
-## What to do next
-
-- Set up MEV routing → [MEV protection](/trading/mev-protection)
-- Split trades across wallets → [Multi-wallet trading](/funding/multi-wallet-trading)
-- Understand the enclave model → [Turnkey wallet security](/account/turnkey-wallet-security)
-- First-time trader? → [Your first trade](/getting-started/first-trade)
+- [Managing multiple wallets](/funding/multi-wallet-management)
+- [Turnkey wallet security](/account/turnkey-wallet-security)
+- [Deposits](/funding/deposits)

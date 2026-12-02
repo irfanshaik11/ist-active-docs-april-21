@@ -1,16 +1,16 @@
 ---
 title: "Wallet Tracker overview"
-description: "Watch any Solana or Monad wallet and see every trade it makes in real time. Watch-only — no auto copy-trading."
+description: "Watch Solana and EVM wallets and see every trade they make in real time. Tracking is watch-only; copying a wallet is a separate opt-in feature."
 ---
 
 # Wallet Tracker overview
 
 Wallet Tracker lets you build a personal watch list of wallet addresses and see every buy and sell they make, almost as it happens.
 
-Open it at [app.interstate.so/trackers](https://app.interstate.so/trackers).
+Open it from the **Trackers** tab at [interstate.trade/trackers](https://interstate.trade/trackers). The page has **Wallets**, **Live Trades**, **Monitor**, **KOLs** and **Copy Trades** tabs, plus a Social panel for X and Telegram.
 
-::: warning Watch-only
-Wallet Tracker does **not** copy trades, mirror orders, or submit transactions for you. It only shows what a wallet does. Every trading decision stays with you. Auto-execution is not implemented.
+::: warning Tracking is watch-only
+Tracking a wallet does **not** copy its trades or submit transactions for you. It only shows what a wallet does. If you want trades copied automatically, that is the separate, opt-in **Copy Trade** feature (Copy Trade tab, or Copy Trades on Trackers), available for eligible Solana accounts. Copies run from a separate wallet you fund for that purpose.
 :::
 
 ## What the feed shows
@@ -34,10 +34,8 @@ Balance updates (the token holdings of a watched wallet) also stream in as separ
 
 | Chain | Status |
 |---|---|
-| **Solana** | Full support. Polled every ~10 seconds. |
-| **Monad** | Beta. WebSocket subscription with polling fallback. |
-
-Monad coverage is narrower — some metadata fields that depend on external indexers may be empty. Wallet last-active on Monad returns a transaction count only, not a timestamp.
+| **Solana** | Full support. |
+| **Ethereum, Base, BNB Chain, Robinhood Chain** | Supported. Pick the chain in the header switcher; the watch list is per chain. |
 
 ## Default wallets
 
@@ -64,7 +62,7 @@ Every event a watched wallet generates is stored. You can query up to the last 9
 ## What it doesn't do
 
 - **No auto-buy.** Watching a wallet never triggers a trade.
-- **No mirror trades.** Interstate does not submit a copy of the watched wallet's swap to your wallet.
+- **No mirror trades from tracking alone.** Tracking never submits a copy of the watched wallet's swap. Copying is the separate opt-in Copy Trade feature.
 - **No alerts outside the app.** No email, SMS, or webhook delivery.
 - **No PnL attribution for the watched wallet.** The feed shows swaps; it doesn't compute the wallet's realized PnL for you.
 

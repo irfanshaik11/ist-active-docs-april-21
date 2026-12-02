@@ -1,111 +1,73 @@
 ---
-title: "Quick Buy — paste a CA"
-description: "Paste any Solana contract address in the Interstate Telegram bot to get a token card and buy in one tap."
+title: "Buy from a token card"
+description: "Paste a Solana token address in your chat with @tradeonInterstateBot and buy with one tap."
 ---
 
-# Quick Buy — paste a CA
+# Buy from a token card
 
-The primary way to buy in the bot is to paste a Solana contract address (CA) into any chat state. The bot detects it, fetches a token card, and shows one-tap buy buttons. This works from the welcome screen, from inside another flow, or anywhere else in the conversation.
+Paste a Solana token address in your private chat with the bot. The bot replies with a trade card: the token's figures plus buy and sell buttons.
 
-## The flow
+## Buy a token
 
-You paste:
+1. Paste the token's contract address and send it. Send only the address.
+2. The bot replies with the trade card.
+3. Tap a buy button, for example **◎ 0.5**. An Interstate window opens inside Telegram.
+4. If the window asks you to sign in, sign in. The trade then carries on.
+5. The window signs and sends the trade, shows **Sent**, and closes.
 
-```
-9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump
-```
+The bot then posts `🟢 Buy 0.5 SOL of $SYMBOL sent` with a **View on Solscan** link. The card updates with fresh buttons and `🟢 Last trade sent`.
 
-Bot replies:
+Buys spend SOL from your Interstate wallet. To add SOL, see [Wallet](/telegram-bot/wallet-bot).
 
-```
-Looking up token…
-```
+## The trade card
 
-Then the token card:
+The card shows what Interstate has for the token. A figure Interstate doesn't have is left off.
 
-```
-<Name> (<SYMBOL>)
+- **Pool Info**: DEX, price, market cap, liquidity (and liquidity as a share of market cap), 24h volume.
+- **Token Info**: holders and the top 10's share; the share held by the dev, snipers, insiders and bundles.
+- Your current buy and sell slippage.
+- Links: Interstate, DexS, Gecko, Scan and 𝕏.
 
-Price:        $0.0000123
-Market Cap:   $1,234,567
-Liquidity:    $87,500
-24h Volume:   $412,330
-CA:           9BB6NFEcj…pump  (tap to copy)
+A token flagged as likely spam shows `⚠️ Flagged as likely spam: figures hidden.` in place of its figures.
 
-Buy amount:
-[ 0.1 SOL ] [ 0.5 SOL ] [ 1 SOL ] [ 5 SOL ]
-[ X SOL (custom) ]
-```
+## The card's buttons
 
-Tap an amount, the bot executes, and you get:
+| Button | What it does |
+|---|---|
+| **◎ 0.1**, **◎ 0.5**, **◎ 1** | Buy that much SOL of the token. |
+| **Sell 25%**, **Sell 50%**, **Sell 100%** | Sell that share of your holding. See [Sell](/telegram-bot/sell-by-percentage). |
+| **◎ X** | Buy a custom amount. |
+| **✏️ Edit amounts** | Change your buy buttons. |
+| **📊 Limit · TP/SL** | Place a limit buy, take profit or stop loss. See [Orders](/telegram-bot/limit-orders-bot). |
+| **💳 Wallet** | Opens your deposit window. |
+| **🔄** | Refreshes the figures and the buttons. |
+| **🗑** | Deletes the card. |
 
-```
-Buy successful
+The amounts above are the defaults. Set your own in [Settings](/telegram-bot/settings).
 
-Bought:  123,456.789 <SYMBOL>
-Spent:   1.0000 SOL
+## Buy a custom amount
 
-View on Solscan ↗
+1. Tap **◎ X**.
+2. The bot asks `◎ Custom buy: send the SOL amount for` the token. Reply with a number, for example `0.25`.
+3. The bot posts a **◎ Buy 0.25 SOL** button. Tap it to sign and send.
 
-Sell:
-[ 25% ] [ 50% ] [ 100% ]
-```
+The amount must be above 0 and at most 100 SOL. Your buy slippage applies.
 
-The post-buy sell buttons are shortcuts — you can also sell later via `/sell` or `/assets`.
+## Buttons expire
 
-## Custom SOL amount
+Each buy and sell button works once and expires after 15 minutes. If you tap a used or expired button, the window says `This button was already used or has expired. Tap 🔄 on the card for fresh buttons.` Tap **🔄** on the card and try again.
 
-Tap **X SOL** and the bot prompts:
+## Which tokens you can trade
 
-```
-Enter SOL amount (e.g. 0.25)
-```
+You can trade Solana tokens from the bot. If you paste an address from another chain, such as Ethereum, Base or BNB Chain, you get a token card with a **Trade on Interstate** button that opens the token on the web app. See [Token cards](/telegram-bot/token-cards).
 
-Type a number. The next text message is captured by a session flag (`awaitingBuyAmount`) and interpreted as the buy amount for that specific token. Only digits and a decimal point are accepted. Send `/cancel` or tap **Cancel** to abort.
+A message with only a `$ticker`, such as `$wif`, also gets a token card, without buy buttons. To trade, paste the contract address.
 
-The flag persists across bot restarts thanks to the 7-day Redis session, so a restart mid-flow does not strand you.
+## If a trade doesn't go through
 
-## What the bot looks up
-
-The bot asks the Interstate token service for the token's name, symbol, price, market cap, liquidity, 24h volume, and pool address. If the token service does not have pool data for that mint, the bot falls back to a backend lookup. Either way, the result is cached briefly so repeated pastes of the same CA are instant.
-
-**24h price change is intentionally not shown** on the bot's token card today — upstream data is unreliable for a majority of mints. It will be re-enabled once the token service can compute it from OHLC candles.
-
-## First-time buys need extra SOL
-
-The first time you buy a specific token, Solana needs roughly **0.002 SOL** beyond your buy amount and priority fee to create the associated token account (account rent). The bot's pre-buy balance check accounts for this and surfaces a clear error if you are short:
-
-```
-Insufficient balance. First-time buys for a token need about 0.002 SOL extra for the Solana token account. Top up and try again.
-```
-
-Top up your wallet and retry. You only pay this rent once per token per wallet.
-
-## Default buy presets
-
-Out of the box the buy buttons are **0.1 / 0.5 / 1 / 5 SOL**. Change them under **Settings → Buy amounts** — see [Settings](/telegram-bot/settings).
-
-## Slippage, priority fee, and MEV
-
-The values from `/settings` apply to every buy:
-
-- **Slippage** (default 20%) — max price movement you will accept.
-- **Buy priority fee** (default 0.0001 SOL) — the tip paid to land the transaction.
-- **MEV protection** (default off) — when on, the bot flags the buy for MEV-protected routing server-side.
-
-Adjust them any time — changes apply to the next buy.
-
-## Errors you may see
-
-- `Token lookup timed out. Please paste the address again to retry.` — token service was slow. Paste again.
-- `Could not find token.` — the CA is invalid or the token service has no data right now. May also appear briefly during an upstream outage.
-- `Insufficient balance.` — top up SOL (including the ~0.002 SOL token-account reserve for first-time buys).
-- `Slippage exceeded.` — the price moved past your slippage tolerance. Raise slippage under `/settings` or try a smaller size.
-
-Full error taxonomy: [Error messages](/telegram-bot/error-messages).
+The window shows **Not sent** with the reason, and the card shows it too, with fresh buttons. See [Error messages](/telegram-bot/error-messages).
 
 ## What to read next
 
-- [Sell by percentage](/telegram-bot/sell-by-percentage)
-- [Settings — slippage, tips, presets](/telegram-bot/settings)
-- [Portfolio and trade history](/telegram-bot/portfolio-assets)
+- [Sell from a token card](/telegram-bot/sell-by-percentage)
+- [Settings](/telegram-bot/settings)

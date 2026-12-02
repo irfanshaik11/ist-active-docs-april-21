@@ -1,0 +1,99 @@
+---
+title: "Groups and channels"
+description: "Add @tradeonInterstateBot to a Telegram group or channel for token cards, call tracking, a callers leaderboard and referral-linked Trade buttons."
+---
+
+# Groups and channels
+
+Add the bot to a group or channel and it replies to every contract address or `$ticker` with a [token card](/telegram-bot/token-cards). It also records who called each token first, and tracks how far each call ran.
+
+The bot doesn't trade in groups. A card's **Trade on Interstate** button opens the token on the web app.
+
+## Add the bot
+
+1. Add [@tradeonInterstateBot](https://t.me/tradeonInterstateBot) to your group or channel.
+2. Post a contract address or a `$ticker`. The bot replies with the card.
+
+In a channel, the bot replies to the channel's posts. It ignores posts from other bots, and a channel's automatic forwards into its discussion group.
+
+Start a message with `.` and the bot ignores any `$ticker` in it.
+
+## Calls
+
+The first person to post a token in the chat makes the call. The bot records the market cap at that moment.
+
+- Later cards for the same token show the first caller's line: `👑 name @ market cap [change since] (time ago)`.
+- A card posted by a group admin, or by the channel itself, is marked `⭐ Admin call`.
+- The bot won't post a second card for the same token in the same chat within 30 seconds.
+
+### Take back a call
+
+Just checking a token? Under a new call's card, tap **🔍 Scanning** within 2 minutes. The call is removed and doesn't count toward the leaderboard. Only the caller can do this.
+
+### Milestone posts
+
+For 7 days after a call, the bot checks the token's market cap every 5 minutes. When the peak crosses 2x, 3x, 4x, 5x, 10x, 20x, 50x or 100x of the call's market cap, the bot replies to the card with the new multiple. When the token migrates from its launchpad, it posts `#MIGRATED!`.
+
+## Group commands
+
+| Command | What it does |
+|---|---|
+| `/help` | Shows the group help. |
+| `/lb [1d\|1w\|2w\|1m\|3m\|all] [me\|@name]` | The callers leaderboard. Default period: 1 week. `/top` works too. |
+| `/calls [1d\|1w\|1m] [5x]` | The 20 latest calls and how far each ran. Add a multiple such as `5x` to show only calls that reached it. |
+| `/fc <address or $ticker>` | Who called the token first here, at what market cap, and its peak since. |
+
+### Leaderboard points
+
+Each call scores `log2(peak multiple ÷ the multiple your entry market cap needs)`. A smaller entry market cap needs a bigger multiple to score:
+
+| Market cap at call | Multiple needed to break even |
+|---|---|
+| Under $50K | 2x |
+| $50K to $500K | 1.5x |
+| $500K to $5M | 1.25x |
+| $5M and up | 1.1x |
+
+One call scores between -2 and +8 points. The board shows the top 10 with points, calls, hit rate (share of calls that reached 2x) and best call. Tap **1D**, **1W**, **2W** or **1M** to switch period.
+
+## Admin commands
+
+Only group admins, or the channel itself, can use these.
+
+| Command | What it does |
+|---|---|
+| `/settings` | Shows the chat's settings. Admins tap to switch each one. Anyone can look. |
+| `/fix add $SYMBOL <address>` | Pins what a ticker means in this chat. Up to 20 pins. |
+| `/fix` | Lists the pinned tickers. Anyone can use it. |
+| `/fix del $SYMBOL` | Removes a pin. |
+| `/connect CODE` | Links the chat to your Interstate account for referrals. |
+| `/unlink` | Removes that link. |
+
+### Chat settings
+
+| Setting | What it does | Default |
+|---|---|---|
+| **Cashtags** | Reply to `$tickers` | On |
+| **Contracts** | Reply to contract addresses | On |
+| **Admin only** | Only admins can make calls | Off |
+| **Chart** | Chart image above cards | On |
+| **Buttons** | 🔄 💎 🔍 🗑 under cards | On |
+| **Milestones** | 2x / 5x / migration posts | On |
+
+With **Buttons** off, cards keep only the **Trade on Interstate** button.
+
+## Earn referrals from your group
+
+Link your group or channel to your Interstate account. Every card the bot posts there then has a **Trade on Interstate** button with your referral code. Signups through it, and their trading fees, credit your account. See [Referrals](/arena/referrals).
+
+1. On [interstate.trade/referrals](https://interstate.trade/referrals), find **Connect Telegram** and tap **Get connect code**.
+2. Copy the `/connect CODE` command.
+3. Post it in your group or channel as an admin, within 15 minutes. The code works once.
+4. The bot deletes your message and replies `Connected to Interstate.` with your referral code.
+
+To disconnect, an admin posts `/unlink`.
+
+## What to read next
+
+- [Token cards](/telegram-bot/token-cards)
+- [All commands](/telegram-bot/commands)

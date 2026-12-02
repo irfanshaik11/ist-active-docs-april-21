@@ -11,17 +11,11 @@ Quick answers to the most common questions. For anything not covered here, see [
 
 ### What is Interstate?
 
-Interstate is an all-in-one onchain trading platform for memecoin traders. Spot trading, Pulse feed, token analytics, perps, prediction markets, and Airdrop Genesis rewards — one interface, one wallet. See [What is Interstate](/getting-started/what-is-interstate).
+Interstate is an all-in-one onchain trading platform for memecoin traders. Spot trading on Solana and EVM chains, the Trenches (Pulse) feed, Trending, token analytics, wallet tracking, copy trade, and Airdrop Genesis rewards — one interface, one account. See [What is Interstate](/getting-started/what-is-interstate).
 
-### How do I get an access code?
+### Do I need an access code?
 
-Interstate is currently **invite-only**. You can:
-
-- Redeem an **access code** or **referral code** from an existing user
-- Join the **waitlist** and complete the Twitter + Telegram quests
-- Wait for admin promotion from the waitlist
-
-A referral code and an access code are interchangeable — either unlocks the platform.
+No. Signup is open — sign in with Google or a browser wallet at [interstate.trade](https://interstate.trade) and your wallet is created automatically. You can also browse Trenches, Trending, Stocks and token pages without an account. See [Sign up and sign in](/getting-started/signup).
 
 ### Is Interstate available in my country?
 
@@ -32,9 +26,10 @@ Interstate is a non-custodial trading terminal accessible from most regions. Cer
 | Chain | Status |
 |---|---|
 | Solana | Full support |
-| Monad | **Beta** — spot trading only; no Live tab, no MEV mode, 10 MON reserve required |
+| Ethereum, Base, BNB Chain, Robinhood Chain | Spot trading (market orders), boards, token pages, wallet tracking |
+| Other EVM chains (HyperEVM, Arbitrum, Avalanche, Monad, Unichain, X Layer, Ink, Arc, Plasma, MegaETH and more) | Trending boards and token pages; simple market buy and sell on most, a few view-only |
 
-BNB Chain is **not supported**. Other chains are on the roadmap.
+Limit orders and MEV mode are Solana-only.
 
 ## Wallets & security
 
@@ -68,20 +63,20 @@ On Solana, routing is automatic across:
 
 If you don't specify a pool, Interstate picks the active pool with highest liquidity (floor: $50).
 
-On Monad, routing uses Uniswap V2/V3-compatible routers.
+On EVM chains, Interstate routes through the chain's main DEX liquidity automatically.
 
 ### Is copy-trading supported?
 
-**No.** The Wallet Tracker is **watch-only**. You can see every trade a tracked wallet makes in real time, but nothing auto-executes. You still decide whether and when to trade.
+**Yes, as a separate opt-in feature.** The **Copy Trade** tab ranks wallets and callers and lets eligible Solana accounts copy a wallet's trades. Copies run from a separate wallet you fund for copying, so a copy can never spend more than that wallet holds. Simply tracking a wallet in the Wallet Tracker is still watch-only — nothing auto-executes.
 
 ### Does the Telegram bot have all the same features as the web app?
 
-**No.** The bot is intentionally narrower. Key gaps:
+**No.** The bot ([@tradeonInterstateBot](https://t.me/tradeonInterstateBot)) is intentionally narrower, but covers the core trading loop:
 
-- **Limit-order creation** is web-only (the bot can view and cancel existing orders)
-- **Referrals** are web-only
+- **Limit orders** — the bot can create limit buys, take-profits and stop-losses. See [Limit orders in the bot](/telegram-bot/limit-orders-bot).
+- **Referrals** — your referral code and Honors dashboard live in the web app; Telegram groups can `/connect` to the bot so its Trade buttons carry a referral link.
+- **Language** — the bot is English only.
 - **MEV "Secure" mode** for Turnkey wallets is web-only
-- **24h price change** on token cards is intentionally hidden in the bot
 - Some advanced settings and analytics panels are web-only
 
 Account and wallet are shared — trades made in the bot show up instantly in your web portfolio.
@@ -106,11 +101,11 @@ Every spot trade earns Credits. Credits push you up a 5-rank ladder (Degen → W
 
 ### How do referrals work?
 
-Four nested tiers, powered by an Honors program. At **Honors I** (the default), direct referrals pay you 20% of their fees and tiers 1–4 pay 3% / 2% / 1.5% / 1% — 27.5% total. Honors climbs up to IV, which maxes out at 35% direct and **50% total** across all four tiers. On top of that, 10% of your direct referrals' base Credits flows to you as Credits passthrough. Referrals are **web-only** — the TG bot does not currently issue referral credit. See the full [Referrals](/arena/referrals) page.
+Four nested tiers, powered by an Honors program. At **Honors I** (the default), direct referrals pay you 20% of their fees and tiers 1–4 pay 3% / 2% / 1.5% / 1% — 27.5% total. Honors climbs up to IV, which maxes out at 35% direct and **50% total** across all four tiers. On top of that, 10% of your direct referrals' base Credits flows to you as Credits passthrough. Referral codes and the Honors dashboard live in the web app; Telegram groups can `/connect` the bot for referral-linked Trade buttons. See the full [Referrals](/arena/referrals) page.
 
 ### Is the TG bot included in Airdrop Genesis rewards?
 
-Trades placed through the bot earn the same Credits and cashback as web trades (they hit the same account). **Referral credit and some quest completions are web-only.**
+Trades placed through the bot earn the same Credits and cashback as web trades (they hit the same account). **Some quest completions are web-only.**
 
 ## Account & support
 

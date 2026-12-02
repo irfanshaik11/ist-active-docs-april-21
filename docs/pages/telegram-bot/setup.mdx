@@ -1,82 +1,57 @@
 ---
-title: "Finding the bot and running /start"
-description: "Open Interstate in Telegram, run /start, and get a wallet — one command, no passwords."
+title: "Set up the Telegram bot"
+description: "Start @tradeonInterstateBot, link it to your Interstate wallet, and fund the wallet."
 ---
 
-# Setup
+# Set up the Telegram bot
 
-The Interstate bot is a regular Telegram bot. Open Telegram, find it, send `/start`. That's the whole setup.
+You need an Interstate account to trade from the bot. If you don't have one, you can create one while you link the bot.
 
-## Find the bot
+## 1. Start the bot
 
-Search for the Interstate bot inside Telegram or open the bot link shared from the Interstate web app. Tap **Start** on the bot's welcome screen — Telegram sends `/start` for you.
+1. Open [@tradeonInterstateBot](https://t.me/tradeonInterstateBot) in Telegram.
+2. Tap **Start**.
 
-## What `/start` does
+The bot replies with its home screen. Until you link a wallet, it shows `No wallet linked yet: tap 💳 Wallet and sign in once.`
 
-```
-/start
-```
+Send `/start` or `/help` at any time to get the home screen back.
 
-On the first run, the bot:
+## 2. Link your Interstate wallet
 
-1. Registers your Telegram user with the Interstate backend.
-2. Silently creates a Solana wallet for you inside a Turnkey secure enclave. Private keys never leave the enclave in plaintext.
-3. Stores a session (7-day TTL) so you do not log in again.
-4. Replies with your welcome screen.
+1. On the home screen, tap **💳 Wallet**. An Interstate window opens inside Telegram.
+2. Sign in. Enter your email and tap **Email me a sign-in code**, or tap **Sign in with a passkey**. New to Interstate? Tap **New here? Create an account with a passkey**.
+3. Your deposit window opens. The bot is now linked to your account.
 
-On every run after that, `/start` is idempotent — it just refreshes the welcome screen and balance. You can send it any time to get back to the main menu.
+Close the window and tap **🔄 Refresh** on the home screen. It now shows your wallet address and SOL balance.
 
-## What the welcome screen shows
+You can also link by tapping any buy or sell button. The trade window asks you to sign in the same way.
 
-```
-Welcome to Interstate
+Your sign-in in the Telegram window lasts 12 hours. After that, the window asks you to sign in again.
 
-Wallet: <your Solana address — tap to copy>
-Balance: 0.000 SOL
+## 3. Fund your wallet
 
-Paste any Solana contract address to buy, or use the menu below.
-```
+1. Send `/wallet`.
+2. Tap your SOL address to copy it, or tap **💰 Deposit** for the QR code and your balance.
+3. Send SOL on the Solana network to that address.
 
-Inline menu buttons:
+See [Wallet](/telegram-bot/wallet-bot) for more.
 
-- **Buy / Sell** — sell from your current positions, or paste a CA to buy
-- **Assets** — portfolio with live PnL
-- **Wallet** — address, balance, deposit, withdraw
-- **Limit Orders** — view and cancel existing limit orders
-- **Settings** — slippage, priority fee, MEV, presets, language
-- **Login Website** — opens [app.interstate.so](https://app.interstate.so)
+## The home screen
 
-## Fund the wallet
+The home screen shows your wallet and balance, and these buttons:
 
-The bot creates an empty wallet. Before you can trade, send SOL to the address shown in the welcome screen or under `/wallet`.
-
-- Only send **SOL on the Solana network**. Other networks or other tokens will be lost.
-- The address is tap-to-copy.
-- A first-time buy of any new token needs roughly **0.002 SOL extra** to cover the Solana token-account rent. The bot surfaces this as an error if your balance is too tight — top up and retry.
-
-See [Wallet](/telegram-bot/wallet-bot) for deposit and withdraw details.
-
-## Same account as the web app
-
-The bot and [app.interstate.so](https://app.interstate.so) share one account. If you already signed up on the web, your Telegram `/start` ties the two surfaces together on the backend automatically — no linking step, no password to remember. Trades from either surface show up in the same portfolio.
-
-## Session lifetime
-
-- Sessions are Redis-backed with a **7-day TTL**.
-- Settings, language, and any in-progress multi-step flow state (custom buy amount, withdraw address, etc.) all live in the session.
-- If you do not interact with the bot for 7 days, the session expires and you will get a `Please run /start first.` prompt — run `/start` once and you are back.
-
-## `/help`
-
-```
-/help
-```
-
-Lists every command with a one-line description. Use it when you forget a slash command. All commands are documented in the pages under this section.
+| Button | What it does |
+|---|---|
+| **🎒 Your Bags** | Your open positions. See [Your Bags](/telegram-bot/portfolio-assets). |
+| **💳 Wallet** | Opens your deposit window. |
+| **🔥 Trenches** | Trending and top Solana tokens. |
+| **⏱️ Orders** | Your open limit orders. See [Orders](/telegram-bot/limit-orders-bot). |
+| **⚙️ Settings** | Your buy buttons, sell buttons and slippage. See [Settings](/telegram-bot/settings). |
+| **📊 Portfolio**, **🎁 Rewards**, **✍️ Copy Trade**, **🔭 Tracker**, **💻 Terminal** | Open those pages on [interstate.trade](https://interstate.trade). |
+| **📒 Docs** | Opens these docs. |
+| **🔄 Refresh** | Redraws the home screen with your latest balance. |
 
 ## What to read next
 
-- [Paste a CA and buy](/telegram-bot/quick-buy-paste-ca)
-- [Sell a position](/telegram-bot/sell-by-percentage)
-- [Wallet — deposit and withdraw](/telegram-bot/wallet-bot)
-- [Change slippage, tips, MEV](/telegram-bot/settings)
+- [Buy from a token card](/telegram-bot/quick-buy-paste-ca)
+- [All commands](/telegram-bot/commands)

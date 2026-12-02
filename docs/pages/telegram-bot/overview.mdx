@@ -1,70 +1,47 @@
 ---
 title: "Telegram Bot Overview"
-description: "What the Interstate Telegram bot does, how it differs from the web app, and which features live where."
+description: "What the Interstate Telegram bot does in a private chat and in groups, and what stays on the web app."
 ---
 
 # Telegram Bot Overview
 
-The Interstate Telegram bot is a second trading surface alongside [app.interstate.so](https://app.interstate.so). It runs inside Telegram, uses the same account and the same Turnkey-backed Solana wallet as the web app, and is designed for fast mobile trading — paste a contract address, tap a buy button, done.
+The Interstate bot is [@tradeonInterstateBot](https://t.me/tradeonInterstateBot). Use it to look up tokens and trade Solana tokens from Telegram. Trades sign in your own Interstate wallet, the same wallet you use on [interstate.trade](https://interstate.trade).
 
-It is intentionally narrower than the web app. Some features that traders rely on in the terminal do not exist in the bot, and some are disabled today. The table below is the source of truth.
+The bot does two jobs:
 
-## Feature parity
+- **In a private chat with the bot**, you trade. Paste a Solana token address and you get a token card with buy and sell buttons.
+- **In a group or channel**, the bot answers contract addresses and `$tickers` with a token card, and tracks who called each token first.
 
-| Feature | Bot | Web |
+## How trading works
+
+The bot holds no keys. A buy or sell button opens a small Interstate window inside Telegram. That window signs the trade with your Interstate wallet and sends it. You sign in to Interstate in that window once, and the sign-in lasts 12 hours.
+
+Trades from the bot are normal trades from your Interstate wallet, so they show in your [portfolio](https://interstate.trade/portfolio) on the web app.
+
+## What you can do in the bot
+
+| Feature | Bot | Web app |
 |---|---|---|
-| Quick Buy by pasting a contract address | Yes | Yes |
-| Sell by percentage (25 / 50 / 100 / custom) | Yes | Yes |
-| Portfolio with live PnL | Yes | Yes |
-| Trade history (last 10, inline) | Yes | Full history |
-| Wallet — address, balance, deposit, withdraw | Yes | Yes |
-| Settings — slippage, tips, MEV, presets | Yes | Yes |
-| Limit orders — **view + cancel** | Yes | Yes |
-| Limit order **creation** | No — use web app | Yes |
-| 24h price change on token card | Hidden (disabled) | Yes |
-| 8-language UI | Yes | Partial |
-| Referrals | **Not available in the bot** | Yes |
-| Perpetual futures | No | Yes |
-| Prediction markets | No | Yes |
-| Pulse, Discover, token analytics pages | No | Yes |
-| Multi-wallet, Airdrop Genesis leaderboards & pages | No | Yes |
-| Twitter / Telegram monitors, Wallet Tracker | No | Yes |
-| Quick-buy presets (3 profiles) | No | Yes |
-| Sniper (arm on new launches) | No | Yes |
+| Token card from a contract address or `$ticker` | Yes | Yes (token page) |
+| Buy and sell Solana tokens | Yes | Yes |
+| Buy and sell tokens on other chains | No: card only, with a link to the web app | Yes |
+| Custom buy amount | Yes (◎ X) | Yes |
+| Your own buy amounts, sell percentages and slippage | Yes | Yes |
+| Limit buy, take profit, stop loss (Solana) | Yes | Yes |
+| Your open positions | Yes (top 10) | Full portfolio |
+| Trending and top Solana tokens | Yes (top 10) | Yes |
+| Deposit address and QR code | Yes | Yes |
+| Group calls, leaderboard and milestone posts | Yes | No |
+| Priority fee and MEV settings | No | Yes |
+| Perps, prediction markets, monitors, trackers | No | Yes |
 
-## What the bot is good for
-
-- Paste a CA, buy in one tap.
-- Sell a position by percentage without opening a browser.
-- Check balance, check PnL, check your last 10 trades.
-- Withdraw SOL to another wallet.
-- Cancel a limit order you set from the web app.
-- Change slippage, priority fee, and MEV on the fly.
-
-## What the bot is not for
-
-- Creating new limit orders. The `/limit` command only views and cancels — creation happens on the web app. See [Limit orders (trading)](/trading/solana-spot/limit-orders).
-- Referrals. The referral program is live on the web app only. See [Referrals (web app)](/arena/referrals).
-- Perps, prediction markets, Airdrop Genesis pages, monitors, wallet tracker, and the full token analytics view. These are web-only.
-
-## How accounts work
-
-One account spans both surfaces. The Telegram `/start` flow silently creates a Turnkey-backed Solana wallet tied to your Telegram user ID. If you sign up on the web app first and then open the bot, the bot uses the same backend account — no re-linking needed.
-
-Trades made from the bot show up in your web portfolio immediately, and vice versa.
-
-## Operational limits
-
-A few numbers worth knowing upfront:
-
-- **Rate limit:** 30 messages per minute per user. Exceed it and the bot replies `Too many messages. Please slow down.` and drops subsequent messages until the window resets.
-- **Session TTL:** 7 days. If you don't touch the bot for 7 days, run `/start` again.
-- **Temporary outages:** if the token service or backend is failing, the bot will fast-fail with messages like `could not find token` or a generic lookup error for a short window rather than hanging. Retry after ~30 seconds.
+The bot is in English only.
 
 ## What to read next
 
-- [Find the bot and run `/start`](/telegram-bot/setup)
-- [Quick buy by pasting a CA](/telegram-bot/quick-buy-paste-ca)
-- [Sell by percentage](/telegram-bot/sell-by-percentage)
-- [All commands and error messages](/telegram-bot/error-messages)
-- Back to the [product overview](/getting-started/what-is-interstate)
+- [Set up the bot](/telegram-bot/setup)
+- [Buy from a token card](/telegram-bot/quick-buy-paste-ca)
+- [Sell from a token card](/telegram-bot/sell-by-percentage)
+- [Token cards](/telegram-bot/token-cards)
+- [Use the bot in a group or channel](/telegram-bot/groups)
+- [All commands](/telegram-bot/commands)

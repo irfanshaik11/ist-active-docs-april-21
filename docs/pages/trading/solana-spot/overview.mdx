@@ -28,12 +28,12 @@ You do not pick the DEX. Interstate picks it for you based on the token's active
 1. You enter an amount (SOL for buys; tokens or % for sells) and hit Buy or Sell.
 2. The backend looks up the active pool via DexScreener and Jupiter. If the pool has graduated or migrated, it auto-corrects to the new pool.
 3. The transaction is signed and submitted. Turnkey wallets go through the standard RPC path. Imported local wallets can route through Jito or Nozomi for MEV protection. See [MEV protection](/trading/mev-protection).
-4. On success you get the token amount received, the SOL spent, and a Solscan link. The position shows up in [Portfolio](https://app.interstate.so/portfolio).
+4. On success you get the token amount received, the SOL spent, and a Solscan link. The position shows up in [Portfolio](https://interstate.trade/portfolio).
 
 ## Entry points
 
-- **Trade page** — `app.interstate.so/trade/[contractAddress]`. Full UI: chart, analytics, buy/sell panel, limit orders.
-- **Quick buy** from [Pulse](https://app.interstate.so/pulse) or Discover — one click using your active preset. See [Quick-buy presets](/trading/solana-spot/quick-buy-presets).
+- **Token page** — `interstate.trade/trade/[contractAddress]` for Solana tokens (EVM tokens live at `/trade/[chain]/[address]` or `/t/[chain]/[address]`). Full UI: chart, analytics, buy/sell panel, limit orders.
+- **Quick buy** from [Trenches (Pulse)](https://interstate.trade/pulse) or Trending — one click using your active preset. See [Quick-buy presets](/trading/solana-spot/quick-buy-presets).
 - **Search** — header search, type name, symbol, or paste a contract address.
 
 ## What's on each page
@@ -51,7 +51,7 @@ Every trade page shows:
 
 When a Pump.fun (or other bonding-curve) token graduates, its pool changes. Interstate handles this automatically:
 
-- The [Pulse](https://app.interstate.so/pulse) feed has a **Migrated** column for graduated tokens.
+- The [Pulse](https://interstate.trade/pulse) feed has a **Migrated** column for graduated tokens.
 - Quick-buys on migrated tokens route to the post-graduation pool.
 - Sells fall back gracefully if the pool migrates mid-session. If a refresh is needed, you see a toast.
 

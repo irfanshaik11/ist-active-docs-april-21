@@ -1,0 +1,208 @@
+---
+title: "Markers"
+description: "What every risk and signal marker means on Pulse cards, Discover rows, search results and the token page: holder shares, dev activity, token security, listing and lifecycle markers."
+---
+
+# Markers
+
+Markers are the small chips, badges and tiles that tell you about a token's risk before you trade. You see them on:
+
+- **Pulse cards** — a strip of chips along the bottom of each card, plus stats under the name.
+- **Discover rows** — the **Token Info** column on the Trending and New Pairs boards, plus a line of markers under the token name.
+- **Search results** — badges under the token name.
+- **The token page** — the **Token Info** section, with exact figures.
+
+Hover any marker to see its exact figure and what it means.
+
+Markers are signals, not verdicts. A clean row does not mean a token is safe.
+
+## How colours work
+
+Holder-share markers use one scale everywhere:
+
+- **Green** — the share is at or below the line for that metric.
+- **Red** — the share is above the line.
+
+| Marker | Turns red above |
+|---|---|
+| Top 10 holders | 40% |
+| Dev holding | 5% |
+| Insiders | 10% |
+| Phishing | 10% |
+| Snipers | 3% |
+| Bundlers | 5% |
+
+The lines differ on purpose. 40% in the top 10 wallets is normal for a young token. 40% held by snipers is not.
+
+On the token page, the Token Info tiles show the exact figure but are not coloured by these lines.
+
+### Zero vs. not measured
+
+- **Pulse cards** — a share of 0 shows the icon alone. A share Interstate has not measured also shows the icon alone. Hover to tell them apart: the tooltip says **not computed** when there is no figure.
+- **Discover Token Info** — a measured zero shows **0%**. A share that was not measured shows a dimmed icon with **—**.
+- **Token page** — a figure that is not known shows **—**.
+
+## Holder shares
+
+Each is a share of the token's supply.
+
+| Marker | Icon | What it means | Where you see it |
+|---|---|---|---|
+| **Top 10 holders** | Person with a gear | Share held by the 10 largest holders. | Pulse, Discover, search (**Top10**), token page (**Top 10 H.**) |
+| **Dev holding** | Chef hat | Share held by the token's creator (the dev). | Pulse, Discover, token page (**Dev H.**) |
+| **Insiders** | Ghost | Share held by insider wallets. The token page also shows how many. | Pulse, Discover, token page (**Insiders**) |
+| **Snipers** | Crosshair | Share held by wallets that bought in the first blocks. The token page also shows how many. | Pulse, Discover, search (**Snipers**), token page (**Snipers H.**) |
+| **Bundlers** | Stacked layers (Pulse), dice (Discover) | Share held by wallets that bought in bundles. See [Bundle checker](/discovery/bundle-checker). | Pulse, Discover, search (**Bundled**), token page (**Bundlers**) |
+| **Phishing** | Fish | Share held by phishing wallets, a wider group that includes the insiders. | Discover Token Info |
+| **KOL H.** | Crown | Share held by tracked KOL (influencer) wallets. Not coloured: there is no agreed risk direction. | Token page |
+
+On the Pulse card, hover a holder chip to see the exact share and, where known, the wallet count.
+
+## Dev markers
+
+| Marker | What it means | Where you see it |
+|---|---|---|
+| **DS** (chef hat) | Dev sold all. The dev has held none of the token at some point. It replaces the dev-holding chip. Red on Pulse, blue on Discover. | Pulse (Solana), Discover |
+| **Dev wallet age** (clock, e.g. `518d`) | How long ago the dev wallet was first funded. | Pulse (Solana), Discover (Solana) |
+| **Dev launches** (crown, e.g. `2/14`) | Tokens this dev launched that migrated, out of all the tokens they launched. The crown is gold when the dev has any history. Hover for **Dev Migrated**, **Dev Launched** and the **Migrated** rate. | Pulse, Discover |
+| **Dev H.** popout | Hover the Dev H. tile for the dev wallet, what the dev bought and sold, their balance, where the wallet was funded from, and when. | Token page |
+| **Dev Bal.**, **Dev Age**, **Dev Wallets** | The dev wallet's native-coin balance now, its age since it was first funded, and the dev's wallets. On Solana, Dev Wallets counts the creator plus the wallets that bought in the token's creation slot (a lower bound). | Token page |
+
+## Token security
+
+These markers read the token's contract. A token that has not been checked yet shows no chip, and on the token page the tile is missing or reads **Not read yet**. An unchecked token never shows as safe.
+
+| Marker | Green (✓) | Red (✗) | Where you see it |
+|---|---|---|---|
+| **NoMint** (coins icon) | Mint authority renounced. No one can create more supply. | Mint authority still held. More supply can be minted. | Pulse (Solana), Discover, token page |
+| **Blacklist** (ban icon) | No freeze or blacklist authority. Holders cannot be frozen. | A token authority can freeze, seize or pause holders. | Pulse (Solana), Discover, token page |
+| **Tax** (percent icon) | — | The token takes a buy or sell tax. Shows `3%`, or `3% / 10%` when buy and sell differ. Only appears when a tax is above 0. | Pulse (Solana), Discover, token page |
+
+On BNB Chain, Base, Ethereum and Robinhood token pages, these checks read the contract instead: **NoMint** means the owner cannot mint more supply, and **Blacklist** means no blacklist function was found or the owner renounced.
+
+### Token-2022 warnings (Solana token page)
+
+Some Solana tokens use extensions that can hurt holders. When a token has one, a yellow warning appears under the Token Info tiles:
+
+| Warning | What it means |
+|---|---|
+| **Transfer hook** | Runs a custom program on every transfer. It can block or tax sales. |
+| **Permanent delegate** | An authority can move or burn any holder's tokens at any time. |
+| **Default frozen** | New token accounts start frozen until the authority thaws them. |
+| **Non-transferable** | Tokens cannot be transferred or sold to another wallet. |
+| **Pausable** | An authority can pause all transfers of this token. |
+| **Transfer fee X%** | A fee taken from every transfer, including sells. |
+
+A token with none of these shows no warning.
+
+## Fees and pairing
+
+| Marker | What it means | Where you see it |
+|---|---|---|
+| **Tax 0.25%** (on the name line) | The total fee of a trade on this token. Hover for the breakdown. A trailing `+` means part of the route's fees is not known yet. Before the total is known, the pool's trading fee shows instead. | Pulse (Solana), Discover (Solana) |
+| **Fee** tile | The pool's trading fee. This is not a token tax. | Token page |
+| **Quote** (coins icon, e.g. `USDC`) | The pool is paired with this token instead of SOL. Hover: "Paired with USDC". | Pulse (Solana), Discover (Solana), search |
+
+## Listing markers
+
+| Marker | What it means | Where you see it |
+|---|---|---|
+| **DEX** (blue check) | The token paid for a DEX Screener profile. | Pulse (Solana) |
+| **Boost** (lightning, with a count) | A DEX Screener boost is running now. | Pulse (Solana), Discover (Solana) |
+| **DEX Paid** shield | Green: paid. Hover for the amount and **CTO** (community takeover). Red: **DEX Unpaid**. | Discover Token Info |
+| **Dex Paid** tile | **Paid** or the total spent, or **Unpaid**. A **CTO** chip shows on a community takeover. Hover for each payment. | Token page |
+| **Dex paid**, **CTO** | DEX Screener listing products were bought; a community takeover was approved. | Search |
+
+## Wallet activity
+
+| Marker | What it means | Where you see it |
+|---|---|---|
+| **Pro Traders** (candlestick) | Active trading wallets holding this token: holders that trade through a terminal or bot. | Pulse, token page |
+| **Bot Degen** (robot, e.g. `12/3%`) | Bot degen wallets holding this token, and their share of supply. Hover for how many have traded it in all. Discover shows this in place of Pro Traders. | Discover Token Info, token page |
+| **Fresh** | Fresh wallets holding the token now, and their share of supply. | Token page |
+| **FOMO** | Wallets flagged FOMO on this token. | Token page |
+| **Smart**, **Bluechip** | Smart-money and bluechip wallets counted on this token. Shown only when above 0. | Token page |
+| **Holders** | Wallets holding this token. A `+` means the count is a lower bound. | Pulse, Discover, token page |
+| **Viewers** (eye) | People viewing the token now. | Pulse, Discover |
+| **@handle** and **followers** | The token's X account and its follower count. | Pulse, Discover |
+
+## Liquidity markers
+
+| Marker | What it means | Where you see it |
+|---|---|---|
+| **LP Burned** | Share of the pool's liquidity that is burned or locked for good. Green at 100%. A lock that ends shows yellow, e.g. **Locked 100% · unlocks 3d**. **N/A** means the pool has no LP token to burn and no lock was read. | Token page |
+| **Low liquidity** | Liquidity under $2K. | Search |
+
+## Lifecycle markers
+
+| Marker | What it means | Where you see it |
+|---|---|---|
+| **Mayhem countdown** | A 24-hour countdown on pump.fun tokens in Mayhem mode. Tokens in Mayhem mode may be unsellable near the launch price. | Pulse, search, token page |
+| **Graduated** | Passed its launchpad's graduation point and trades on a DEX. | Search |
+| **Bonding %** (ring) | How far up the bonding curve the token is. `~46%` means it is estimated from market cap. | Search |
+| **Trending** (flame, `#3`) | The token's rank on the 1h Trending board, #1 to #25. | Search |
+
+## Search-only warnings
+
+[Token search](/discovery/token-search) adds a few warnings you won't see elsewhere. When a row runs out of room, the most important badges stay and the rest fold into a `+N` chip. Hover `+N` to see them.
+
+| Badge | Colour | What it means |
+|---|---|---|
+| **Honeypot** | Red | A test sell failed while the test buy went through. You may not be able to sell. |
+| **Copycat** | Yellow | The token likely copies a listed token. Hover for why: its image is another listed token's, it uses the image of a bigger token with the same ticker, a token with the same ticker has 20x its holders and 1h volume, its address starts and ends like another token's, or it barely trades and copies an official token's ticker and name. |
+| **Likely spam** | Yellow | The token likely impersonates another token. Hover to see which. |
+| **Tax 5%** / **Tax 5/10%** | Yellow | The buy and sell tax, when it is above 0. |
+| **Snipers**, **Bundled**, **Top10** | Green or red | Holder shares, on the same scale as above. |
+
+Search badges appear only when Interstate knows the fact. A missing badge is not a clean result.
+
+## Trade badges (token page)
+
+In the token page's trades list, icons beside each wallet describe that trade or wallet. Hover an icon for its meaning.
+
+| Badge | What it means |
+|---|---|
+| **First buy** | The wallet opened a position with this trade. |
+| **Dev** | The wallet created this token. |
+| **Sniper** | Bought in the first blocks after pool creation. |
+| **Insider** | Received tokens before or at launch. |
+| **Bundler** | Bought in the same slot as other wallets. |
+| **Bundled tx** | One leg of a multi-leg transaction. |
+| **Huge value** | A trade over $10K. |
+| **High impact** | Moved the price by 10% or more. |
+| **Top holder** | A top-10 holder of this token at the time of the trade. |
+| **Fresh wallet** | The wallet's first trade ever was within 72 hours. |
+| **Bot wallet** | Trades at a rate a human does not sustain. |
+| **Paper hand** | Usually exits positions fast. |
+| **Diamond hand** | Usually holds positions long. |
+| **Blue chip** | Also holds deep-liquidity tokens. |
+| **Whale** | A large portfolio. |
+| **Possible scammer** | Created tokens and sold into them 3 or more times. A heuristic, not a verdict. |
+| **Possible insider** | Received tokens before launch on 3 or more different tokens. A heuristic, not a verdict. |
+
+Some trades also show the app or bot they were placed through. This is a hint from on-chain markers, not proof.
+
+## Show or hide markers on Pulse
+
+To choose which markers Pulse cards show:
+
+1. Open [Pulse](https://interstate.trade/pulse).
+2. Click **Display**.
+3. Open **Row elements**.
+4. Turn items on or off under **Audit** (Top 10 Holders, Dev Holding, Sniper, Insider, Bundler, NoMint, Blacklist, Tax) and **Trader** (Holders, Pro Traders, Dev Migrations, Dev Creations).
+
+All of them are on by default. NoMint, Blacklist and Tax are listed for Solana boards only.
+
+## Chain coverage
+
+- **Solana** has the full set of markers.
+- **BNB Chain, Base, Ethereum, Robinhood and the other EVM chains** show the holder shares on Pulse and Discover when the chain's data includes them. Their token pages have a Token Info section with the same tiles where data exists.
+- A marker that a chain does not provide shows a dash or no chip. It never shows a made-up zero.
+
+## Related pages
+
+- [Token analytics](/discovery/token-analytics) — the Token Info section on the token page
+- [Bundle checker](/discovery/bundle-checker) — how bundles are detected
+- [Duplicate-image detection](/discovery/duplicate-image-detection) — reused logos and same-name tokens
+- [Token search](/discovery/token-search) — find tokens and read search badges
+- [Pulse](/discovery/pulse) — the live launchpad feed

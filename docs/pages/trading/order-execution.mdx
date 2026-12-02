@@ -32,7 +32,6 @@ The default path. The signed transaction goes through the platform's RPC endpoin
 
 - All Turnkey wallets, regardless of MEV mode
 - Any Solana trade with MEV mode **Off**
-- All Monad trades
 
 ## MEV-protected submission
 
@@ -81,8 +80,8 @@ Each child trade returns its own tx hash; the parent result aggregates them. Par
 
 ## What you get back on success
 
-- Token amount received (for buys) or SOL/MON received (for sells)
-- Transaction hash — linkable to Solscan or the Monad explorer
+- Token amount received (for buys) or SOL / native coin received (for sells)
+- Transaction hash — linkable to Solscan or the chain's block explorer
 - Per-wallet hashes if multi-wallet
 - Updated portfolio position with live PnL
 

@@ -1,76 +1,54 @@
 ---
 title: "Bundle checker"
-description: "How Interstate detects bundled buying on Solana — 4+ transactions in the same block, consistency filtering, and an unrestricted detection window."
+description: "How Interstate flags bundled buying on Solana — several wallets buying in the same slot — and where you see the bundler share."
 ---
 
 # Bundle checker
 
-A **bundle** is several buy transactions that execute as separate transactions but land in the same Solana block — often milliseconds apart. Bundling is typically coordinated: one actor (or a small group) is capturing supply cheaply before the rest of the market can react.
+A **bundle** is a group of buys from different wallets that land in the same Solana slot. Bundling is usually coordinated: one actor, or a small group, takes supply cheaply before the rest of the market can react.
 
-Interstate flags bundles with a dedicated signal — the **bundle %** shown on [token analytics](/discovery/token-analytics) and inline on [Pulse](/discovery/pulse) and [Discover](/discovery/discover-tabs) rows.
+Interstate flags the wallets that bundle and shows the share of supply they hold as the **bundler share**.
 
 ## How Interstate detects bundles
 
-Two rules define the signal.
+Interstate checks every slot a token trades in:
 
-### 1. Four or more transactions in the same block
+- **Several wallets, one slot.** A slot counts as a bundle when two or more wallets each buy a meaningful amount of the token in it, and those buys add up to a meaningful total. Dust buys do not count.
+- **Buy-and-sell is not a bundle.** A wallet that also sold the token in the same slot is not counted.
+- **The creator is judged like everyone else.** A dev who bundles their own launch is flagged.
+- **Any time, not only at launch.** Bundles are detected for the token's whole life, not just the first blocks. Bundling often happens later, when a token starts to run.
+- **Stricter after migration.** Once a token has moved from its launchpad curve to a DEX pool, a slot needs more wallets and more volume to count as a bundle.
+- **Flags stick.** A wallet flagged as a bundler stays flagged for that token.
 
-When **at least four** buy transactions for the same token land in a single Solana block, they're flagged as a potential bundle.
-
-One or two transactions in a block is not unusual during a hot launch — many traders racing for the same name. Four or more is a different regime: it's statistically unlikely under organic trading and indicates coordination.
-
-### 2. Filtering out wallets that aren't consistently bundling
-
-Catching four-in-a-block on its own produces noise. Traders occasionally end up in the same block without coordinating. To filter that out:
-
-- If a wallet participates in a flagged bundle **but its very next transaction falls outside of a bundle**, the wallet is excluded from bundle detection.
-- Only wallets that consistently bundle are counted toward the token's bundle %.
-
-This keeps the signal focused on real coordinated actors instead of bystanders.
-
-## What makes Interstate's bundle detection different
-
-Interstate's bundle signal differs from tools like Trench Radar in two structural ways.
-
-### Unrestricted detection window
-
-Most tools only flag bundles that happen in the **first few blocks after a token's launch** — they treat bundling as a launch-only pattern tied to the deployer or team.
-
-Interstate has no time limit. A bundle that happens an hour or a day after launch is still detected and counted. This matters because:
-
-- Bundles don't have to originate from the deployer or team — anyone with capital and intent can bundle
-- Post-launch bundling is common when a token starts running and someone wants to front-run retail flow
-- A launch-only detector misses these completely
-
-### Smarter filtering
-
-The consistency rule (rule #2 above) cuts false positives that plague simpler detectors. Tools that count every wallet in a flagged block will inflate the bundle % with traders who happened to land alongside an actual bundler.
-
-Interstate's numbers may look different from other tools for this reason — usually lower on tokens with lots of incidental co-block traffic, sometimes higher on tokens with quiet but persistent coordinated buying that launch-only detectors miss.
-
-## How to read the bundle %
-
-There's no universal "safe" threshold. A few intuitions:
-
-- **Bundle % near zero** — trading looks organic on this signal
-- **Single-digit bundle %** — common on active tokens with some coordination, usually not decisive on its own
-- **Bundle % above ~15–20%** — a meaningful fraction of supply arrived via coordinated block-level buying; cross-check with [sniper %, insider %, dev %](/discovery/token-analytics) before trading
-- **High bundle % combined with high top-10 holder %** — coordinated accumulation concentrated in a small group; treat as dump risk
+The bundler share is the part of the supply those flagged wallets hold now.
 
 ## Where you see it
 
-- **Token analytics panel** on the trade page — numeric bundle %
-- **Pulse and Discover rows** — inline safety bar alongside sniper / insider / dev
-- **Bundle %** contributes to the overall risk picture of a token, not a standalone verdict
+| Where | What you see |
+|---|---|
+| **Pulse cards** | A bundler chip (stacked layers). Hover for the exact share and wallet count. |
+| **Discover** | The bundler chip (dice) in the Token Info column. |
+| **Search results** | A **Bundled** badge with the share. |
+| **Token page** | The **Bundlers (n)** tile: the share and how many bundler wallets there are. |
+| **Trades list** | A **Bundler** badge on trades from a wallet that bought in the same slot as other wallets. |
+
+On Pulse, Discover and search the chip turns **red above 5%** and stays green at or below it. See [Markers](/discovery/markers) for every other chip.
+
+## How to read the bundler share
+
+- **Near zero** — buying looks organic on this signal.
+- **Red (above 5%)** — a meaningful part of the supply came in through same-slot buying. Check snipers, insiders and the dev's holding before you trade.
+- **High bundler share and high top 10 share together** — coordinated buying held by a small group. Treat it as dump risk.
 
 ## Limits
 
-- **Not a rug detector.** A zero bundle % doesn't mean a token is safe. Check [duplicate-image detection](/discovery/duplicate-image-detection), top holders, and deployer behavior too.
-- **Solana-specific.** Block-level bundling semantics don't transfer directly to Monad; Monad's bundle signal is narrower.
-- **Some false positives and missed bundles are inherent** — no detector catches 100% at zero noise. The consistency filter trades some recall for precision.
+- **Not a rug detector.** A zero bundler share does not mean a token is safe. Check [duplicate-image detection](/discovery/duplicate-image-detection), top holders and the dev's behaviour too.
+- **Built for Solana.** EVM chains show a bundler share on Pulse and Discover only when that chain's data includes it.
+- **No detector is perfect.** Some bundles are missed and some wallets are flagged that were not coordinating.
 
 ## What to read next
 
-- [Token analytics](/discovery/token-analytics) — the full safety panel this metric sits in
-- [Duplicate-image detection](/discovery/duplicate-image-detection) — logo-reuse rug signal
-- [Top traders and holders](/discovery/top-traders-holders) — who's behind the volume
+- [Markers](/discovery/markers) — every chip and badge, with its meaning
+- [Token analytics](/discovery/token-analytics) — the Token Info section this figure sits in
+- [Duplicate-image detection](/discovery/duplicate-image-detection) — reused logos and same-name tokens
+- [Top traders and holders](/discovery/top-traders-holders) — who is behind the volume

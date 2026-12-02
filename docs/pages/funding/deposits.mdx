@@ -1,72 +1,77 @@
 ---
 title: "Deposits"
-description: "How to fund your Interstate wallet with SOL on Solana or MON on Monad — copy address, scan QR, confirm on-chain."
+description: "How to fund your Interstate wallet on Solana or an EVM chain — open Deposit, copy the address or scan the QR code, and send."
 ---
 
 # Deposits
 
 Funds land in your Interstate wallet directly. No intermediate custodian. No pending "balance credit" step.
 
-## Open the deposit modal
+## Open Deposit
 
-One entry point on the web app:
+To open Deposit:
 
-- Header → **Deposit** button, or
-- Portfolio page → **Add Funds**
+1. Click your account in the header.
+2. Click **Deposit**.
 
-The modal has four tabs: **Deposit**, **Withdraw**, **Buy** (fiat onramp), **Convert** (in-app swap).
+Some pages also show a **Deposit** button in the header.
 
-## What you deposit
+The funds panel has tabs for **Deposit**, **Withdraw**, **Buy** (pay by card) and **Convert** (swap Solana tokens). The account menu also has **Bridge**, to move funds across chains.
 
-| Chain | Asset | Notes |
+## Which address you get
+
+Deposit shows the address of your **primary wallet** for the chain you are on:
+
+| Chain | Native coin | Address |
 |---|---|---|
-| **Solana** | SOL | Native asset used for every Solana trade. |
-| **Solana** | SPL tokens | Any SPL you want to hold or sell. |
-| **Monad** | MON | Native asset on Monad. 10 MON must stay in the wallet at all times — see [Trading on Monad](/trading/monad). |
+| **Solana** | SOL | Your Solana address |
+| **BNB Chain** | BNB | Your EVM address |
+| **Base** | ETH | Your EVM address |
+| **Ethereum** | ETH | Your EVM address |
+| **Robinhood** | ETH | Your EVM address |
 
-Pick the chain in the app header before opening the Deposit modal. The address shown matches the selected chain.
+Each wallet has one EVM address, and it is the same on every EVM chain.
 
-## Copy address or scan QR
+Switch chains in the app before you open Deposit. The caution line under the QR code names the network the address is for.
+
+## Copy the address or scan the QR code
 
 The Deposit tab shows:
 
-- Your wallet address (click to copy)
-- A QR code for the same address
-- A chain label so you don't cross-send
+- your wallet and its balance on that chain
+- a QR code for the address
+- the full address, so you can check it character by character
+- **Copy Address**
 
-Send from any exchange or external wallet. The address is your own — every Interstate account maps 1:1 to a Turnkey-backed wallet. See [Turnkey wallet security](/account/turnkey-wallet-security).
+Send from any exchange or external wallet. While the tab is open it watches for your deposit and shows **Deposit received** when it lands.
 
-::: danger Match the chain
-Solana addresses and Monad (EVM) addresses are different formats. Sending SOL to your Monad address, or MON to your Solana address, will lose the funds. The Deposit tab shows the correct address for the selected chain — copy from there, not from anywhere else.
+::: danger Match the network
+Send only the coin for the network shown, on that network. Solana and EVM addresses are different formats. Sending on the wrong network can lose the funds. Always copy the address from the Deposit tab.
 :::
+
+## Deposit to a different wallet
+
+Deposit always shows your primary wallet's address. To fund another wallet, either:
+
+- make it your primary first (see [Managing multiple wallets](/funding/multi-wallet-management)), or
+- copy its address from the **Wallets** tab in [Portfolio](https://interstate.trade/portfolio).
 
 ## Confirmation times
 
-| Chain | Typical |
-|---|---|
-| Solana | 1–2 slots (~1–2 seconds) after the sender's block. |
-| Monad | Speculative receipt ~400ms; finalized ~800ms. |
-
-Your Interstate balance updates when the network confirms. If you don't see it within a minute, refresh the portfolio page or check the transaction on the source chain's explorer.
-
-## Multi-wallet deposits
-
-If you've created multiple wallets, each has its own address. Pick the wallet in the header's **wallet switcher** before opening Deposit. The address changes per wallet.
-
-See [Managing multiple wallets](/funding/multi-wallet-management).
+On Solana a deposit usually confirms within a few seconds of the sender's transaction. Your balance updates when the network confirms. If you don't see it within a minute, click **Refresh balance** or check the transaction on the chain's explorer.
 
 ## Minimums
 
-No protocol-imposed minimum to deposit. Practical minimum:
+There is no minimum deposit. In practice you need enough to cover your trade plus network fees.
 
-- **Solana** — enough SOL to cover the buy amount plus ~0.002 SOL for network fees, plus a buffer (0.01 SOL is safe). See the first-trade note.
-- **Monad** — at least 10 MON reserve plus MON for gas and the trade itself.
+- **Solana** — the buy amount plus ~0.002 SOL for network fees, plus a buffer (0.01 SOL is safe). See [Your first trade](/getting-started/first-trade).
+- **EVM chains** — the buy amount plus the chain's native coin for gas.
 
 ## Common mistakes
 
-- Sent SOL to the Monad (EVM) address. Unrecoverable.
-- Sent an SPL token before the Associated Token Account exists. Most senders create the ATA automatically; some do not. If the send fails, include a small SOL amount with the first deposit so the ATA can be created.
-- Used the wrong wallet in the switcher and deposited into an unintended wallet. You can [redistribute funds](/funding/multi-wallet-management) between your own wallets without leaving the app.
+- Sent on the wrong network. Funds sent to the wrong chain may not be recoverable.
+- Sent an SPL token before the token account exists. Most senders create it automatically; some do not. If the send fails, include a small SOL amount with the first deposit.
+- Sent to the wrong wallet. Deposit uses your primary wallet. Check which wallet is primary before you send.
 
 ## What to do next
 

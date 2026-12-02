@@ -1,6 +1,6 @@
 ---
 title: "Fees"
-description: "Interstate fee schedule — trading fees, withdrawal fees, priority fees, onramp fees, and Monad gas."
+description: "Interstate fee schedule — trading fees, withdrawal fees, priority fees, and onramp fees."
 ---
 
 # Fees
@@ -18,7 +18,7 @@ A portion of that fee is paid back to you as **SOL cashback** based on your Aird
 | Chain | Fee | Notes |
 |---|---|---|
 | Solana | **0.0005 SOL** | Flat fee per withdrawal, network costs included |
-| Monad | Network gas | See below |
+| EVM chains | Network gas | Paid in the chain's native coin |
 
 Fees are charged from the withdrawing wallet's balance. If the balance can't cover the fee plus the requested amount, the withdrawal is rejected at pre-check.
 
@@ -46,20 +46,6 @@ Fiat-to-crypto onramps are provided by [Onramper](https://onramper.com/). Fees d
 - Other partners (card, bank transfer, Apple Pay, etc.) each publish their own fee schedule inside the Onramper flow before you confirm
 
 Onramp fees are shown in the Onramper widget before purchase.
-
-## Monad (Beta)
-
-Monad trading is in beta and uses a different gas model.
-
-| Item | Rule |
-|---|---|
-| Gas charged on | `gasLimit`, not gas used |
-| Estimate buffer | **+10%** applied to every estimate |
-| Max gas per tx | 30 million |
-| Wallet reserve | **10 MON must remain** at all times |
-| Finality | ~800 ms (Finalized); receipt ~400 ms |
-
-The 10 MON reserve is enforced at pre-check — trades that would drop the wallet below this are rejected.
 
 ## Airdrop Genesis cashback
 

@@ -1,0 +1,73 @@
+---
+title: "Token cards"
+description: "What the token card from @tradeonInterstateBot shows, which chains it covers, and what its buttons do."
+---
+
+# Token cards
+
+Send the bot a contract address or a `$ticker` and it replies with a token card. In your private chat, a Solana address gets the [trade card](/telegram-bot/quick-buy-paste-ca) with buy and sell buttons. Everything else gets the token card on this page. In groups and channels, the bot always posts this card.
+
+## Get a card
+
+- **Contract address**: send a Solana address or an EVM `0x` address. The address can sit inside a link, such as a DEX page link.
+- **Ticker**: send `$` and the ticker, such as `$wif`. Add a chain to pick one: `$wif sol`. Chain words the bot reads: `sol`, `solana`, `eth`, `ethereum`, `base`, `bsc`, `bnb`, `rh`, `robinhood`.
+
+A ticker goes to the closest match across Solana, Ethereum, Base, BNB Chain and Robinhood Chain. A group can pin what a ticker means with `/fix`. See [Groups and channels](/telegram-bot/groups).
+
+## Chains
+
+The card works for Solana and for the EVM chains Interstate supports, such as Ethereum, Base, BNB Chain and Robinhood Chain. For an EVM address, the bot finds the chain for you.
+
+Some lines are Solana only: the chart image, the 1-hour buys and sells, ATH, the top holders, and the 💎 button.
+
+## What the card shows
+
+The first lines show the token's name and ticker, its chain and launchpad or DEX, the bonding-curve progress while it's still on the curve, and its age. A 🔥 rank means the token is on the trending list. 👁 counts how many times the token has been looked up through the bot.
+
+**📊 Stats**
+
+- **USD**: price, and the 24h change
+- **MC**: market cap
+- **Vol**: 24h volume
+- **LP**: liquidity
+- **Sup**: supply (EVM)
+- **1H**: 1-hour price change, buys (🅑) and sells (Ⓢ), and volume
+- **ATH**: all-time-high market cap, how far below it the token is, and how long ago it was
+
+**🔒 Security**
+
+- **Fresh**: share of holders that are fresh wallets
+- **Top 10**: share held by the top 10 holders, and the holder count
+- **Dev**, **Snipers**, **Insiders**, **Bundles**: share each group holds
+- **TH**: the largest holders' shares
+- **Dev Sold**: 🟢 if the dev has sold out, 🔴 if the dev still holds
+- **DEX Paid**: 🟢 if the token has a paid DEX listing profile, 🔴 if not
+
+Then the token's socials, links (DS, GT, EXP, X) and its contract address.
+
+A line is left out when Interstate doesn't have that figure, so cards for some chains show fewer lines. A token flagged as likely spam shows `⚠️ Flagged as likely spam: figures hidden.`
+
+For Solana tokens, the card can come with a chart image above it.
+
+## The card's buttons
+
+| Button | What it does |
+|---|---|
+| **Trade on Interstate** | Opens the token on [interstate.trade](https://interstate.trade). |
+| **🔄** | Refreshes the figures. |
+| **💎** | Lists the top holders, with their share and a Solscan link each (Solana). |
+| **🔍 Scanning** | Takes back a group call. See [Groups and channels](/telegram-bot/groups). |
+| **🗑** | Deletes the card. In a group, only the person who posted the address or an admin can. |
+
+## Price check
+
+Send `/price` and a Solana address for a short reply: name, price, market cap, 24h change, and an **Open on Interstate** link.
+
+```
+/price <solana token address>
+```
+
+## What to read next
+
+- [Buy from a token card](/telegram-bot/quick-buy-paste-ca)
+- [Groups and channels](/telegram-bot/groups)

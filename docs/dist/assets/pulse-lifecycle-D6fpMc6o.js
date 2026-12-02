@@ -1,0 +1,44 @@
+import{u as r,j as e}from"./index-R9Jm-Ows.js";const s={title:"Pulse lifecycle",description:"Exact rules that move a Solana launchpad token through New, Soon (final stretch), and Migrated in Pulse."};function i(t){const n={a:"a",div:"div",h1:"h1",h2:"h2",h3:"h3",header:"header",li:"li",p:"p",strong:"strong",table:"table",tbody:"tbody",td:"td",th:"th",thead:"thead",tr:"tr",ul:"ul",...r(),...t.components};return e.jsxs(e.Fragment,{children:[e.jsx(n.header,{children:e.jsxs(n.h1,{id:"pulse-lifecycle",children:["Pulse lifecycle",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#pulse-lifecycle",children:e.jsx(n.div,{"data-autolink-icon":!0})})]})}),`
+`,e.jsxs(n.p,{children:["Every token on ",e.jsx(n.a,{href:"/discovery/pulse",children:"Pulse"})," has exactly one status at a time: ",e.jsx(n.strong,{children:"NEW"}),", ",e.jsx(n.strong,{children:"FINAL_STRETCH"}),", or ",e.jsx(n.strong,{children:"MIGRATED"}),". In the app these appear as the ",e.jsx(n.strong,{children:"New"}),", ",e.jsx(n.strong,{children:"Soon"})," and ",e.jsx(n.strong,{children:"Migrated"})," columns of the Trenches (Pulse) board. Transitions follow strict rules and — critically — ",e.jsx(n.strong,{children:"MIGRATED is triggered by an on-chain event, not a percentage"}),"."]}),`
+`,e.jsxs(n.h2,{id:"status-table",children:["Status table",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#status-table",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(n.table,{children:[e.jsx(n.thead,{children:e.jsxs(n.tr,{children:[e.jsx(n.th,{children:"Status"}),e.jsx(n.th,{children:"Enters when"}),e.jsx(n.th,{children:"Leaves when"})]})}),e.jsxs(n.tbody,{children:[e.jsxs(n.tr,{children:[e.jsx(n.td,{children:e.jsx(n.strong,{children:"NEW"})}),e.jsx(n.td,{children:"Token is first indexed from a supported launchpad (Pump.fun, Raydium, Meteora)."}),e.jsxs(n.td,{children:["Bonding curve reaches ",e.jsx(n.strong,{children:"≥ 80.0%"}),"."]})]}),e.jsxs(n.tr,{children:[e.jsx(n.td,{children:e.jsx(n.strong,{children:"FINAL_STRETCH"})}),e.jsxs(n.td,{children:["Bonding curve is ",e.jsx(n.strong,{children:"≥ 80.0%"}),"."]}),e.jsx(n.td,{children:"Indexer detects a confirmed on-chain migration event."})]}),e.jsxs(n.tr,{children:[e.jsx(n.td,{children:e.jsx(n.strong,{children:"MIGRATED"})}),e.jsx(n.td,{children:"Launchpad indexer confirms a real migration event on-chain."}),e.jsx(n.td,{children:"Never. MIGRATED is permanent."})]})]})]}),`
+`,e.jsxs(n.h2,{id:"the-80-rule-applies-only-to-final_stretch",children:["The 80% rule applies only to FINAL_STRETCH",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#the-80-rule-applies-only-to-final_stretch",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(n.p,{children:["80% is the threshold for a token to become ",e.jsx(n.strong,{children:"FINAL_STRETCH"})," — not a threshold for MIGRATED. A token at 99% bonding is still FINAL_STRETCH until the indexer sees the actual migration event."]}),`
+`,e.jsx(n.p,{children:"This is a deliberate accuracy choice. On bonding-curve launchpads, a token can sit near the top of the curve for minutes or hours without graduating. Using a percentage as a proxy for migration would produce false positives — tokens that appear migrated in the UI but still trade on the bonding curve on-chain, leading to failed or mis-routed trades."}),`
+`,e.jsxs(n.h2,{id:"how-transitions-fire",children:["How transitions fire",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#how-transitions-fire",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsx(n.p,{children:"Two paths run in parallel."}),`
+`,e.jsxs(n.h3,{id:"primary--event-driven-target--50-ms",children:["Primary — event-driven (target < 50 ms)",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#primary--event-driven-target--50-ms",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsx(n.p,{children:"The launchpad indexer publishes a lifecycle event the moment it sees a state change on-chain. Interstate's market-data engine consumes these events and broadcasts a WebSocket message to every connected client immediately. That message carries enough metadata (name, symbol, image, price, market cap, liquidity) to render the card without waiting for database commits."}),`
+`,e.jsxs(n.h3,{id:"backup--scheduled-rescan-every-60-s",children:["Backup — scheduled rescan (every 60 s)",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#backup--scheduled-rescan-every-60-s",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(n.p,{children:["A background worker rescans all active tokens, recomputes their status from bonding-curve progress, and corrects the database if anything drifted. It only pushes WebSocket updates for ",e.jsx(n.strong,{children:"forward"})," transitions (NEW → FINAL_STRETCH → MIGRATED) and only for tokens younger than 5 minutes."]}),`
+`,e.jsx(n.p,{children:"The scheduled path is a safety net, not the main path. Under normal conditions you will see transitions via the sub-50 ms event path."}),`
+`,e.jsxs(n.h2,{id:"backward-transitions-are-silent",children:["Backward transitions are silent",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#backward-transitions-are-silent",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(n.p,{children:["Bonding-curve percentages can fluctuate — a large sell can briefly drop a token back below 80%. If that happens after a ",e.jsx(n.strong,{children:"FINAL_STRETCH"})," notification has already fired:"]}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsx(n.li,{children:"The database is corrected silently."}),`
+`,e.jsxs(n.li,{children:["The UI does ",e.jsx(n.strong,{children:"not"})," show the token moving backward."]}),`
+`,e.jsx(n.li,{children:"A de-duplication flag prevents a second FINAL_STRETCH notification from firing for the same token when it crosses 80% again."}),`
+`]}),`
+`,e.jsx(n.p,{children:"This is intentional. The backward-flicker would produce alert fatigue without adding signal."}),`
+`,e.jsxs(n.h2,{id:"migrated-is-permanent",children:["MIGRATED is permanent",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#migrated-is-permanent",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsx(n.p,{children:"Once the indexer confirms a migration event on-chain:"}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsx(n.li,{children:"The token is permanently marked MIGRATED."}),`
+`,e.jsx(n.li,{children:"No scheduled rescan, background job, or percentage check can undo this."}),`
+`,e.jsxs(n.li,{children:["Quick-buys and sells on the row route directly to the migrated pool. See ",e.jsx(n.a,{href:"/trading/solana-spot/migration-buy-sell",children:"Migration buy/sell"}),"."]}),`
+`]}),`
+`,e.jsxs(n.h2,{id:"how-long-does-a-token-stay-in-each-column",children:["How long does a token stay in each column?",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#how-long-does-a-token-stay-in-each-column",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsx(n.p,{children:"There is no fixed time cap. A token stays in NEW for as long as its bonding curve is below 80%, stays in FINAL_STRETCH until migration, and stays in MIGRATED forever. Popular launches can traverse all three in minutes; quiet ones can sit in NEW for hours."}),`
+`,e.jsxs(n.h2,{id:"what-this-means-for-trading",children:["What this means for trading",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#what-this-means-for-trading",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:[e.jsx(n.strong,{children:"NEW"})," — Trades route through the bonding curve (Pump.fun, Raydium Launchpad, Meteora DBC). Price impact is curve-driven."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.strong,{children:"FINAL_STRETCH"})," — Still bonding-curve trading. A migration is likely imminent but not guaranteed."]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.strong,{children:"MIGRATED"})," — Trades route to the permanent DEX pool. Standard AMM pricing applies."]}),`
+`]}),`
+`,e.jsxs(n.p,{children:["Interstate detects the right DEX automatically — you don't pick. See ",e.jsx(n.a,{href:"/trading/solana-spot/pool-discovery",children:"Pool discovery"})," for details."]}),`
+`,e.jsxs(n.h2,{id:"what-to-read-next",children:["What to read next",e.jsx(n.a,{"aria-hidden":"true",tabIndex:"-1",href:"#what-to-read-next",children:e.jsx(n.div,{"data-autolink-icon":!0})})]}),`
+`,e.jsxs(n.ul,{children:[`
+`,e.jsxs(n.li,{children:[e.jsx(n.a,{href:"/discovery/pulse",children:"Pulse"})," — the feed itself"]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.a,{href:"/trading/solana-spot/migration-buy-sell",children:"Migration buy/sell"})," — trading graduated tokens"]}),`
+`,e.jsxs(n.li,{children:[e.jsx(n.a,{href:"/trading/solana-spot/market-orders",children:"Market orders"})," — buying from any column"]}),`
+`]})]})}function d(t={}){const{wrapper:n}={...r(),...t.components};return n?e.jsx(n,{...t,children:e.jsx(i,{...t})}):i(t)}export{d as default,s as frontmatter};

@@ -32,19 +32,6 @@ Why it matters:
 
 Balance snapshots refresh every **5 minutes**. A balance update event streams to you right after each refresh, subject to the wallet's mute toggle.
 
-## Monad
-
-Monad uses a different transport:
-
-| Mechanism | Behavior |
-|---|---|
-| **Primary** | WebSocket subscription to the chain node — events arrive as new blocks land |
-| **Fallback** | Polling, engaged automatically if the WebSocket drops |
-
-Because Monad events come from a block subscription, they don't wait for a polling tick. Expect them to appear within the block time of the chain.
-
-Metadata enrichment on Monad is narrower than Solana — some fields that depend on external indexers may be empty. See [Wallet Tracker overview](/monitors/wallet-tracker-overview) for what's supported.
-
 ## Subscription model
 
 Opening the Wallet Tracker tab subscribes you to your watched wallets over WebSocket. Events flow in as they are detected.
@@ -77,10 +64,10 @@ Muted wallets are processed identically at the ingestor level. Their events are 
 It probably arrived at the ingestor more than 30 seconds after the on-chain timestamp. Expected — history is the source of truth, the live feed is best-effort.
 
 **The feed went silent.**
-Check the chain selector. Check that at least one wallet is not muted. If both are fine, close and reopen the `/trackers` tab to re-establish the WebSocket.
+Check the chain selector (the watch list is per chain). Check that at least one wallet is not muted. If both are fine, close and reopen the `/trackers` tab to re-establish the WebSocket.
 
 **Events arrive a few seconds late.**
-Normal. Solana polling adds up to ~10 seconds on top of on-chain confirmation. Monad events arrive at block time.
+Normal. Solana polling adds up to ~10 seconds on top of on-chain confirmation.
 
 ## What to read next
 
