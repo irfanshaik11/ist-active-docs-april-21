@@ -1,11 +1,11 @@
 ---
 title: "Wallet security"
-description: "How your Interstate wallet is protected. Keys are generated and held by Turnkey inside secure enclaves and never leave them in plaintext."
+description: "How your Blink wallet is protected. Keys are generated and held by Turnkey inside secure enclaves and never leave them in plaintext."
 ---
 
 # Wallet security
 
-Every Interstate account gets its own wallet the first time you sign in: one Solana address and one EVM address (used on Ethereum, Base, BNB Chain, Robinhood Chain and the other EVM chains). You never handle a seed phrase, but the keys are not held on Interstate's servers either.
+Every Blink account gets its own wallet the first time you sign in: one Solana address and one EVM address (used on Ethereum, Base, BNB Chain, Robinhood Chain and the other EVM chains). You never handle a seed phrase, but the keys are not held on Blink's servers either.
 
 ## Who holds the keys
 
@@ -13,10 +13,10 @@ Keys are generated and stored by **Turnkey**, a wallet-infrastructure provider. 
 
 | | What happens |
 |---|---|
-| **Key creation** | Inside the enclave. Interstate never sees the key. |
+| **Key creation** | Inside the enclave. Blink never sees the key. |
 | **Key storage** | Inside the enclave, encrypted at rest. |
 | **Signing a trade** | The enclave signs and returns the signed transaction. The key stays put. |
-| **Export** | The key is shown only in a secure frame in your browser. Interstate's servers never see it. |
+| **Export** | The key is shown only in a secure frame in your browser. Blink's servers never see it. |
 
 Each account's keys are isolated from every other account's.
 
@@ -29,15 +29,15 @@ When you click **Buy** or **Sell**, the app builds the transaction and asks for 
 You can export a wallet's private key to use it in another wallet app or keep a backup. See [Wallet export](/funding/wallet-import-export).
 
 :::warning
-Anyone with your private key controls your funds. Never paste it into a website, chat or support ticket. Interstate staff will never ask for it.
+Anyone with your private key controls your funds. Never paste it into a website, chat or support ticket. Blink staff will never ask for it.
 :::
 
 ## What this protects against, and what it doesn't
 
 **Protects against:**
 
-- Key theft from a breach of Interstate's servers or database
-- Anyone at Interstate or Turnkey reading your key
+- Key theft from a breach of Blink's servers or database
+- Anyone at Blink or Turnkey reading your key
 
 **Does not protect against:**
 

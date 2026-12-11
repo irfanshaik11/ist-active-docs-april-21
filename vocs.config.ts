@@ -1,18 +1,20 @@
 import { defineConfig } from 'vocs'
 
 export default defineConfig({
-  title: 'Interstate',
-  titleTemplate: '%s | Interstate',
+  // Served at blinktrade.ai/docs: the app proxies /docs/* to this build.
+  basePath: '/docs',
+  title: 'Blink',
+  titleTemplate: '%s | Blink',
   iconUrl: '/favicon.png',
   topNav: [
-    { text: 'Docs', link: '/getting-started/what-is-interstate' },
-    { text: 'Launch App', link: 'https://interstate.trade' },
+    { text: 'Docs', link: '/getting-started/what-is-blink' },
+    { text: 'Launch App', link: 'https://blinktrade.ai' },
   ],
   sidebar: [
     {
       text: 'Getting Started',
       items: [
-        { text: 'What is Interstate', link: '/getting-started/what-is-interstate' },
+        { text: 'What is Blink', link: '/getting-started/what-is-blink' },
         { text: 'Sign up and sign in', link: '/getting-started/signup' },
         { text: 'Your first trade', link: '/getting-started/first-trade' },
       ],

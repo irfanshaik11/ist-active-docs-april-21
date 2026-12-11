@@ -8,11 +8,11 @@ description: "Place a limit order triggered by market cap, not price. Orders run
 Place a buy or sell that fires automatically when a token's **market cap** crosses a target.
 
 ::: warning Market cap, not price
-The trigger is denominated in **USD market cap** — not price. Interstate does not offer a traditional price-level limit order. Enter a target market cap (above or below current) and the order executes when that threshold is hit.
+The trigger is denominated in **USD market cap** — not price. Blink does not offer a traditional price-level limit order. Enter a target market cap (above or below current) and the order executes when that threshold is hit.
 :::
 
 ::: danger Bonding-curve trigger is not live
-Interstate's limit order entity has a `bonding` trigger type in code, but the underlying data (`bonding_pct`) is not currently returned by the token service. Bonding-curve triggers are **not available**. Use market cap triggers only.
+Blink's limit order entity has a `bonding` trigger type in code, but the underlying data (`bonding_pct`) is not currently returned by the token service. Bonding-curve triggers are **not available**. Use market cap triggers only.
 :::
 
 ## How it works

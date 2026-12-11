@@ -1,16 +1,16 @@
 ---
 title: "Twitter / X Monitor"
-description: "Follow approved alpha accounts from inside Interstate. Allowlist-gated to ~1,500 handles. Last 15 days of tweets."
+description: "Follow approved alpha accounts from inside Blink. Allowlist-gated to ~1,500 handles. Last 15 days of tweets."
 ---
 
 # Twitter / X Monitor
 
-Twitter / X Monitor lets you build a personal feed of tweets from approved crypto accounts without leaving Interstate.
+Twitter / X Monitor lets you build a personal feed of tweets from approved crypto accounts without leaving Blink.
 
-Open it at [interstate.trade/trackers](https://interstate.trade/trackers) in the **Social** panel — pick **X**. Its views are **Tracked Accounts**, **X Feed** and **Add X Accounts**.
+Open it at [blinktrade.ai/trackers](https://blinktrade.ai/trackers) in the **Social** panel — pick **X**. Its views are **Tracked Accounts**, **X Feed** and **Add X Accounts**.
 
 ::: warning Allowlist-gated
-Only handles on Interstate's approved list (approximately **1,500 accounts**) can be tracked. You cannot follow an arbitrary Twitter handle. If the handle you want isn't on the list, the add action will fail — there is no opt-in or request flow inside the app today.
+Only handles on Blink's approved list (approximately **1,500 accounts**) can be tracked. You cannot follow an arbitrary Twitter handle. If the handle you want isn't on the list, the add action will fail — there is no opt-in or request flow inside the app today.
 :::
 
 ## What you see
@@ -59,11 +59,11 @@ No push notifications. No WebSocket stream. Opening the tab is the trigger.
 - **No full history.** Anything older than 15 days is unavailable.
 - **No private accounts.** Only public X profiles work.
 - **No DMs, no replies, no quote reconstruction.** The monitor shows the tracked handle's posts as returned by the X API; it doesn't stitch together reply threads.
-- **No posting.** Twitter / X Monitor is read-only. You can't tweet from inside Interstate.
+- **No posting.** Twitter / X Monitor is read-only. You can't tweet from inside Blink.
 
 ## Why the allowlist
 
-X API access is rate-limited and the per-handle cost is non-trivial. The allowlist caps spend and ensures the handles surfaced are relevant to the memecoin and broader crypto context Interstate serves. Expect the list to grow over time.
+X API access is rate-limited and the per-handle cost is non-trivial. The allowlist caps spend and ensures the handles surfaced are relevant to the memecoin and broader crypto context Blink serves. Expect the list to grow over time.
 
 ## Using the monitor alongside trading
 
@@ -71,7 +71,7 @@ A common pattern:
 
 1. Scan the aggregated feed for mentions of new tokens or contract addresses
 2. Copy a contract address
-3. Paste it into Interstate's search or open it directly on a trade page
+3. Paste it into Blink's search or open it directly on a trade page
 4. Review [Token analytics](/discovery/token-analytics) before buying
 
 Twitter / X Monitor is a discovery tool. It doesn't auto-create trades or watch wallets — pair it with [Pulse](/discovery/pulse) and [Wallet Tracker](/monitors/wallet-tracker-overview) for end-to-end flow.

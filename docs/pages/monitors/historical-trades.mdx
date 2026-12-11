@@ -46,7 +46,7 @@ Because the live feed is filtered by a 30-second window but the store records ev
 
 ## Backfill on wallet add
 
-When you add a new wallet, Interstate kicks off a backfill that pulls roughly the **last 10 transactions** for that wallet. You can start scanning history immediately after adding.
+When you add a new wallet, Blink kicks off a backfill that pulls roughly the **last 10 transactions** for that wallet. You can start scanning history immediately after adding.
 
 - Backfill runs in the background and usually completes within a minute.
 - If the wallet was recently inactive, history may be sparse until new events arrive.
@@ -69,7 +69,7 @@ Timestamps are stored and returned as Unix epoch milliseconds. The UI displays t
 
 - **Transfers that aren't swaps.** Plain sends don't appear.
 - **Failed transactions.** Only successful, parsed swaps are stored.
-- **Private transactions.** Anything that didn't hit a DEX Interstate indexes won't appear.
+- **Private transactions.** Anything that didn't hit a DEX Blink indexes won't appear.
 - **PnL calculations for the watched wallet.** History is a list of swaps, not a computed performance view.
 
 ## Working from history

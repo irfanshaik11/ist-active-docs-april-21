@@ -5,7 +5,7 @@ description: "Buy and sell memecoins on Solana across every major DEX. Automatic
 
 # Solana Spot Trading
 
-Interstate routes every spot trade on Solana to the correct DEX automatically. You enter an amount, pick buy or sell, confirm. The backend finds the active pool, picks the right protocol, and executes.
+Blink routes every spot trade on Solana to the correct DEX automatically. You enter an amount, pick buy or sell, confirm. The backend finds the active pool, picks the right protocol, and executes.
 
 ## DEX coverage
 
@@ -21,19 +21,19 @@ Interstate routes every spot trade on Solana to the correct DEX automatically. Y
 | **Meteora DLMM** | Dynamic liquidity market maker |
 | **MoonShot** | MoonShot launches |
 
-You do not pick the DEX. Interstate picks it for you based on the token's active pool.
+You do not pick the DEX. Blink picks it for you based on the token's active pool.
 
 ## Trade flow
 
 1. You enter an amount (SOL for buys; tokens or % for sells) and hit Buy or Sell.
 2. The backend looks up the active pool via DexScreener and Jupiter. If the pool has graduated or migrated, it auto-corrects to the new pool.
 3. The transaction is signed and submitted. Turnkey wallets go through the standard RPC path. Imported local wallets can route through Jito or Nozomi for MEV protection. See [MEV protection](/trading/mev-protection).
-4. On success you get the token amount received, the SOL spent, and a Solscan link. The position shows up in [Portfolio](https://interstate.trade/portfolio).
+4. On success you get the token amount received, the SOL spent, and a Solscan link. The position shows up in [Portfolio](https://blinktrade.ai/portfolio).
 
 ## Entry points
 
-- **Token page** — `interstate.trade/trade/[contractAddress]` for Solana tokens (EVM tokens live at `/trade/[chain]/[address]` or `/t/[chain]/[address]`). Full UI: chart, analytics, buy/sell panel, limit orders.
-- **Quick buy** from [Trenches (Pulse)](https://interstate.trade/pulse) or Trending — one click using your active preset. See [Quick-buy presets](/trading/solana-spot/quick-buy-presets).
+- **Token page** — `blinktrade.ai/trade/[contractAddress]` for Solana tokens (EVM tokens live at `/trade/[chain]/[address]` or `/t/[chain]/[address]`). Full UI: chart, analytics, buy/sell panel, limit orders.
+- **Quick buy** from [Trenches (Pulse)](https://blinktrade.ai/pulse) or Trending — one click using your active preset. See [Quick-buy presets](/trading/solana-spot/quick-buy-presets).
 - **Search** — header search, type name, symbol, or paste a contract address.
 
 ## What's on each page
@@ -49,9 +49,9 @@ Every trade page shows:
 
 ## Pool migration
 
-When a Pump.fun (or other bonding-curve) token graduates, its pool changes. Interstate handles this automatically:
+When a Pump.fun (or other bonding-curve) token graduates, its pool changes. Blink handles this automatically:
 
-- The [Pulse](https://interstate.trade/pulse) feed has a **Migrated** column for graduated tokens.
+- The [Pulse](https://blinktrade.ai/pulse) feed has a **Migrated** column for graduated tokens.
 - Quick-buys on migrated tokens route to the post-graduation pool.
 - Sells fall back gracefully if the pool migrates mid-session. If a refresh is needed, you see a toast.
 
@@ -68,7 +68,7 @@ See [Migration buy and sell](/trading/solana-spot/migration-buy-sell).
 | Error | What it means | What to do |
 |---|---|---|
 | `NO_ACTIVE_POOL` | No pool with liquidity above the $50 floor | Wait a minute and retry, or search another token |
-| `POOL_GRADUATED` | Bonding curve has graduated mid-trade | Retry — Interstate will route to the new pool |
+| `POOL_GRADUATED` | Bonding curve has graduated mid-trade | Retry — Blink will route to the new pool |
 
 See [Pool discovery](/trading/solana-spot/pool-discovery) for the full list.
 

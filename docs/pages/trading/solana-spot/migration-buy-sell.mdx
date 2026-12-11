@@ -1,17 +1,17 @@
 ---
 title: "Migration buy and sell"
-description: "Pump.fun and Meteora DBC tokens graduate to new pools. Interstate handles the migration automatically on both buys and sells."
+description: "Pump.fun and Meteora DBC tokens graduate to new pools. Blink handles the migration automatically on both buys and sells."
 ---
 
 # Migration buy and sell
 
 When a token on a bonding curve (Pump.fun, Meteora DBC) hits its graduation threshold, liquidity migrates to a permanent pool — typically PumpSwap (for Pump.fun) or a Meteora AMM (for Meteora DBC). Trading on the old pool stops.
 
-Interstate handles this transparently.
+Blink handles this transparently.
 
 ## The Migrated column on Pulse
 
-[Trenches (Pulse)](https://interstate.trade/pulse) has three columns:
+[Trenches (Pulse)](https://blinktrade.ai/pulse) has three columns:
 
 | Column | What's in it |
 |---|---|
@@ -46,7 +46,7 @@ The sell still goes through using the correct pool. The toast tells you to refre
 | Pump.fun bonding curve | **PumpSwap** (PumpAmm) |
 | Meteora DBC | **Meteora AMM V1 / V2 (CPAMM)** |
 
-If you try to trade a graduated bonding curve directly, you see a human-readable error pointing you to the migrated pool — this is rare in practice because Interstate auto-corrects.
+If you try to trade a graduated bonding curve directly, you see a human-readable error pointing you to the migrated pool — this is rare in practice because Blink auto-corrects.
 
 ## Watchlist and pool verification
 

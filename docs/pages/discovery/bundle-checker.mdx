@@ -1,17 +1,17 @@
 ---
 title: "Bundle checker"
-description: "How Interstate flags bundled buying on Solana — several wallets buying in the same slot — and where you see the bundler share."
+description: "How Blink flags bundled buying on Solana — several wallets buying in the same slot — and where you see the bundler share."
 ---
 
 # Bundle checker
 
 A **bundle** is a group of buys from different wallets that land in the same Solana slot. Bundling is usually coordinated: one actor, or a small group, takes supply cheaply before the rest of the market can react.
 
-Interstate flags the wallets that bundle and shows the share of supply they hold as the **bundler share**.
+Blink flags the wallets that bundle and shows the share of supply they hold as the **bundler share**.
 
-## How Interstate detects bundles
+## How Blink detects bundles
 
-Interstate checks every slot a token trades in:
+Blink checks every slot a token trades in:
 
 - **Several wallets, one slot.** A slot counts as a bundle when two or more wallets each buy a meaningful amount of the token in it, and those buys add up to a meaningful total. Dust buys do not count.
 - **Buy-and-sell is not a bundle.** A wallet that also sold the token in the same slot is not counted.

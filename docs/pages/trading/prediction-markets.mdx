@@ -1,18 +1,18 @@
 ---
 title: "Prediction markets"
-description: "Trade YES/NO on Polymarket events through Interstate. Live order book, price history, holder data, comments."
+description: "Trade YES/NO on Polymarket events through Blink. Live order book, price history, holder data, comments."
 ---
 
 # Prediction markets
 
-Interstate integrates **Polymarket** for event-based YES/NO markets, routed via DFlow for swap execution.
+Blink integrates **Polymarket** for event-based YES/NO markets, routed via DFlow for swap execution.
 
 ## Where to trade
 
 | Route | Page |
 |---|---|
-| Market index | `interstate.trade/predictions` |
-| Individual market | `interstate.trade/predictions/[ticker]` |
+| Market index | `blinktrade.ai/predictions` |
+| Individual market | `blinktrade.ai/predictions/[ticker]` |
 
 From Predictions you can browse markets by category, see trending events, and click into any market to trade.
 
@@ -45,7 +45,7 @@ Swap execution routes through **DFlow**. You receive outcome tokens (YES or NO s
 
 ## Positions and portfolio
 
-Your prediction positions show up in [Portfolio](https://interstate.trade/portfolio) alongside spot and perps. Portfolio displays:
+Your prediction positions show up in [Portfolio](https://blinktrade.ai/portfolio) alongside spot and perps. Portfolio displays:
 
 - Market and outcome (YES / NO)
 - Entry price and quantity
@@ -58,7 +58,7 @@ When a market resolves, winning outcome tokens redeem at $1 each. Losing tokens 
 
 ## AI-generated markets (experimental)
 
-Interstate also embeds **Talarion**, an experimental tool for AI-generated prediction markets. Talarion markets appear on the Predictions index alongside Polymarket events.
+Blink also embeds **Talarion**, an experimental tool for AI-generated prediction markets. Talarion markets appear on the Predictions index alongside Polymarket events.
 
 ::: info Experimental
 Talarion markets are a beta surface. Treat them as experimental — liquidity, resolution, and feature coverage may differ from standard Polymarket events.
@@ -84,4 +84,4 @@ Prices, order book, and activity update live via WebSocket. The page does not ne
 - [Perpetuals](/trading/perpetuals)
 - [Solana Spot overview](/trading/solana-spot/overview)
 - [How Credits, Ranks & Rewards work](/credits)
-- [What is Interstate](/getting-started/what-is-interstate)
+- [What is Blink](/getting-started/what-is-blink)

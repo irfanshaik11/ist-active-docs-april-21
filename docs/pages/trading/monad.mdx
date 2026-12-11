@@ -11,7 +11,7 @@ Monad spot trading is **beta**. Same UX surface as Solana — buy, sell by perce
 Monad trading works but has narrower feature coverage than Solana. See [What's unavailable on Monad](#whats-unavailable-on-monad) below.
 :::
 
-## What Interstate routes through
+## What Blink routes through
 
 | Protocol | Coverage |
 |---|---|
@@ -44,7 +44,7 @@ Unlike Ethereum mainnet, Monad charges you for the full `gasLimit` you send — 
 
 To avoid overpaying while still ensuring trades land:
 
-- Interstate adds a **10% buffer** to its gas estimate.
+- Blink adds a **10% buffer** to its gas estimate.
 - Gas is capped at **30 million per transaction**.
 
 You don't set this manually. The pre-check endpoint handles it. But know that your MON cost per trade is higher than it would be on a gas-refund chain.
@@ -56,7 +56,7 @@ You don't set this manually. The pre-check endpoint handles it. But know that yo
 | **Voted / speculative** (receipt available) | ~400ms |
 | **Finalized** | ~800ms |
 
-Interstate treats Finalized as the execution confirmation for portfolio updates. Receipts surface faster but are not final.
+Blink treats Finalized as the execution confirmation for portfolio updates. Receipts surface faster but are not final.
 
 ## Chain IDs
 
@@ -67,7 +67,7 @@ Interstate treats Finalized as the execution confirmation for portfolio updates.
 
 ## How trading works
 
-1. Navigate to `interstate.trade/trade/monad/[contractAddress]`, or switch the chain in the header `BlockchainSwitcher`.
+1. Navigate to `blinktrade.ai/trade/monad/[contractAddress]`, or switch the chain in the header `BlockchainSwitcher`.
 2. Enter an amount (MON for buys; % or tokens for sells).
 3. Confirm.
 4. Pool discovery picks the highest-TVL Uniswap V2 / V3 pool.
@@ -91,7 +91,7 @@ Multi-wallet trading is supported on Monad at the backend level. You can route a
 
 ## Portfolio
 
-Monad positions show up in [Portfolio](https://interstate.trade/portfolio) alongside Solana positions. Chain is indicated on every row. The `blockchain` filter switches between `sol` and `monad`.
+Monad positions show up in [Portfolio](https://blinktrade.ai/portfolio) alongside Solana positions. Chain is indicated on every row. The `blockchain` filter switches between `sol` and `monad`.
 
 ## Discover on Monad
 
@@ -107,4 +107,4 @@ Everything else is Solana-only for now.
 - [Solana Spot overview](/trading/solana-spot/overview) — for comparison
 - [Order execution](/trading/order-execution)
 - [MEV protection](/trading/mev-protection) — why Monad doesn't have it yet
-- [What is Interstate](/getting-started/what-is-interstate)
+- [What is Blink](/getting-started/what-is-blink)

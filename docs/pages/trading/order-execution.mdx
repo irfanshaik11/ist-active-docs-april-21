@@ -5,13 +5,13 @@ description: "How a trade goes from your click to an on-chain transaction. Turnk
 
 # Order execution
 
-Every trade on Interstate follows roughly the same path. The path differs in **who signs** and **where the transaction submits**.
+Every trade on Blink follows roughly the same path. The path differs in **who signs** and **where the transaction submits**.
 
 ## Two wallet types
 
 | Wallet | How you got it | How it signs |
 |---|---|---|
-| **Turnkey wallet** | Default — created at email / Google signup. Key lives in a Turnkey HSM enclave. | Interstate backend requests a signature from Turnkey on your behalf. Your key never leaves the enclave in plaintext. |
+| **Turnkey wallet** | Default — created at email / Google signup. Key lives in a Turnkey HSM enclave. | Blink backend requests a signature from Turnkey on your behalf. Your key never leaves the enclave in plaintext. |
 | **Imported local wallet** | You imported an existing Solana private key or mnemonic. | Sign locally with your key. |
 
 You can hold both. The active wallet in the header's `WalletSwitcher` is the one that signs the next trade.

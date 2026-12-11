@@ -27,7 +27,7 @@ Two paths run in parallel.
 
 ### Primary — event-driven (target < 50 ms)
 
-The launchpad indexer publishes a lifecycle event the moment it sees a state change on-chain. Interstate's market-data engine consumes these events and broadcasts a WebSocket message to every connected client immediately. That message carries enough metadata (name, symbol, image, price, market cap, liquidity) to render the card without waiting for database commits.
+The launchpad indexer publishes a lifecycle event the moment it sees a state change on-chain. Blink's market-data engine consumes these events and broadcasts a WebSocket message to every connected client immediately. That message carries enough metadata (name, symbol, image, price, market cap, liquidity) to render the card without waiting for database commits.
 
 ### Backup — scheduled rescan (every 60 s)
 
@@ -63,7 +63,7 @@ There is no fixed time cap. A token stays in NEW for as long as its bonding curv
 - **FINAL_STRETCH** — Still bonding-curve trading. A migration is likely imminent but not guaranteed.
 - **MIGRATED** — Trades route to the permanent DEX pool. Standard AMM pricing applies.
 
-Interstate detects the right DEX automatically — you don't pick. See [Pool discovery](/trading/solana-spot/pool-discovery) for details.
+Blink detects the right DEX automatically — you don't pick. See [Pool discovery](/trading/solana-spot/pool-discovery) for details.
 
 ## What to read next
 

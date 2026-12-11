@@ -1,17 +1,18 @@
 {
-  "name": "interstate",
+  "name": "blink-docs",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "postinstall": "node scripts/patch-vocs.mjs",
     "dev": "vocs dev",
-    "build": "vocs build",
+    "build": "vocs build && node scripts/postbuild.mjs",
     "preview": "vocs preview"
   },
   "dependencies": {
     "react": "latest",
     "react-dom": "latest",
-    "vocs": "latest"
+    "vocs": "1.4.1"
   },
   "devDependencies": {
     "@types/react": "latest",

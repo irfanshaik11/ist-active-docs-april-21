@@ -11,7 +11,7 @@ Arming a sniper (and the related "buy/sell on dev sell" orders) is **not availab
 
 Pre-arm a buy that fires the moment a new token launches matching your criteria. Used for catching launches in the first seconds, before the token hits the trading terminal.
 
-::: info Two things called "sniper" in Interstate
+::: info Two things called "sniper" in Blink
 - **Arm Sniper** — the feature described on this page. A proactive buy trigger on launch.
 - **Sniper %** — an analytics metric on the trade page showing how much of a token's supply is held by wallets that bought in the first seconds after launch. High sniper % is a dump-risk signal.
 
@@ -20,7 +20,7 @@ They are not the same thing. This page is about the first one.
 
 ## How to arm a sniper
 
-1. On [Pulse](https://interstate.trade/pulse), click the **Snipe** action on the row of a token you want to target (or on the launch criteria you want to set).
+1. On [Pulse](https://blinktrade.ai/pulse), click the **Snipe** action on the row of a token you want to target (or on the launch criteria you want to set).
 2. The snipe modal opens.
 3. Fill in:
    - Buy amount (SOL)
@@ -33,7 +33,7 @@ They are not the same thing. This page is about the first one.
 
 Armed snipes run through a dedicated sniper execution path — separate from regular market orders and limit orders. The backend path is tuned for speed and retries, wired into the Raydium CPMM sniper flow with timeout handling.
 
-When the trigger condition is met, the buy fires. You see a result toast and the position shows up in [Portfolio](https://interstate.trade/portfolio) like any other trade.
+When the trigger condition is met, the buy fires. You see a result toast and the position shows up in [Portfolio](https://blinktrade.ai/portfolio) like any other trade.
 
 ## Timing expectations
 
@@ -44,16 +44,16 @@ A higher priority fee buys you a better chance at early inclusion. See [Slippage
 ## Scope
 
 - **Chain**: Solana only
-- **Surface**: Web only. The Telegram bot does not currently expose arm-sniper.
+- **Surface**: Web app.
 
 ## Risks to understand
 
-Sniping fresh launches is among the highest-variance ways to trade on Interstate.
+Sniping fresh launches is among the highest-variance ways to trade on Blink.
 
 - **Sniper % is high on launches by definition** — you are the sniper %. If the chart is dominated by snipers, a dump risk is baked in.
 - **Rug risk** — fresh launches with no lockup can drain liquidity at any time.
 - **Dev activity** — a single dev-wallet sell can tank the market cap mid-trade.
-- **Pool graduation / migration** — a token might graduate within seconds of launch. Interstate will route to the new pool, but your analytics view may show stale data until refresh. See [Migration buy and sell](/trading/solana-spot/migration-buy-sell).
+- **Pool graduation / migration** — a token might graduate within seconds of launch. Blink will route to the new pool, but your analytics view may show stale data until refresh. See [Migration buy and sell](/trading/solana-spot/migration-buy-sell).
 
 Start small. Probe-sized snipes calibrate your settings before you scale them up.
 
