@@ -1,0 +1,30 @@
+---
+title: "MEV protection"
+description: "Reduce the risk of front-running and sandwich attacks on Solana trades."
+---
+
+# MEV protection
+
+Reduce the risk of front-running and sandwich attacks on Solana trades.
+
+MEV protection sends your Solana trade through Jito or Nozomi instead of the standard route. This lowers your exposure to bots that trade around you.
+
+## The three modes
+
+| Mode | What it does |
+|---|---|
+| Off | Standard route. No protection. |
+| Reduced | Partial protection through MEV-aware forwarders |
+| Secure | Sends only to approved validators. Strongest protection. |
+
+Set the mode in a [quick-buy preset](/spot/presets) or in the token page's advanced settings.
+
+## Where it applies
+
+- Solana only
+- PumpSwap buys. Other paths may vary.
+
+## It doesn't replace fees
+
+With MEV protection on, you still pay your priority fee. A Jito route may also add a tip. Both go to validators or block builders, not to Blink.
+

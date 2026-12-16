@@ -1,0 +1,74 @@
+---
+title: "Manage multiple wallets"
+description: "Create, rename, select and archive extra wallets on one account."
+---
+
+# Manage multiple wallets
+
+Create, rename, select and archive extra wallets on one account.
+
+One Blink account can hold many wallets. Each has its own Solana address, its own EVM address and its own balance. Use them to keep funds apart or to trade from several wallets at once.
+
+Manage them in **Portfolio → Wallets**.
+
+## Create wallets
+
+1. Open **Portfolio** and click the **Wallets** tab.
+2. Pick how many to create, from 1 to 5.
+3. Click **Create wallet**.
+
+Each new wallet gets new addresses. Its keys are held the same way as your first wallet's. If your account hits its wallet limit, you see a message.
+
+## Rename a wallet
+
+1. Click the pencil next to the wallet's name.
+2. Type the new name.
+3. Press **Enter**.
+
+The name is only a label. The address doesn't change.
+
+## Set your primary wallet
+
+Your primary wallet receives deposits and is the default for trading.
+
+1. Pick the chain on the chain rail.
+2. Click the star on the wallet's row.
+
+A filled star marks your current primary. One EVM primary covers every EVM chain.
+
+## Select wallets for trading
+
+Tick the box at the start of a row. Your next trades on that chain use every selected wallet.
+
+- **Select all** picks every wallet on screen.
+- **Select with funds** picks only wallets that hold funds.
+
+On EVM chains you can select up to 10 wallets.
+
+See [Trade from several wallets](/spot/multi-wallet).
+
+## Archive a wallet
+
+Deleting a wallet archives it. It leaves your list and stops trading. Its funds stay on-chain at the same address.
+
+1. Export its key first if you might need it. See [Export your private key](/account/export-key).
+2. Click the bin on its row.
+3. Turn on **I understand this will archive the wallet and stop its trades**.
+4. Click **Delete**.
+
+If the wallet still holds funds, you're asked to confirm again. Its open limit orders are cancelled.
+
+:::warning
+Move funds out before you archive a wallet. Archived wallets don't trade and aren't counted in your totals.
+:::
+
+## Restore a wallet
+
+1. Click **Show archived**.
+2. Find the wallet with the **Archived** tag.
+3. Click **Restore wallet**.
+
+## Import a wallet
+
+Importing an existing wallet isn't available right now. To use funds from another wallet, send them to your Blink wallet. See [Deposit](/account/deposit).
+

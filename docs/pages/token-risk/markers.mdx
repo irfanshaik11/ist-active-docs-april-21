@@ -1,0 +1,137 @@
+---
+title: "Markers and badges"
+description: "Look up what every chip, badge and colour means across Blink."
+---
+
+# Markers and badges
+
+Look up what every chip, badge and colour means across Blink.
+
+Markers are the small chips and badges that flag a token's risk. You see them on Trenches cards, Trending rows, search results and token pages. Hover any marker for its exact figure.
+
+## Colours
+
+Holder-share markers use one scale everywhere: green at or below the line, red above it.
+
+| Marker | Turns red above |
+|---|---|
+| Top 10 holders | 40% |
+| Dev holding | 5% |
+| Insiders | 10% |
+| Phishing | 10% |
+| Snipers | 3% |
+| Bundlers | 5% |
+
+The lines differ on purpose. 40% in the top 10 is normal for a young token. 40% held by snipers is not.
+
+On the token page, Token Info tiles show exact figures without these colours.
+
+## Zero or unknown?
+
+| Where | Measured zero | Not measured |
+|---|---|---|
+| Trenches card | Icon only | Icon only. Hover: tooltip says not computed. |
+| Trending Token Info | 0% | Dimmed icon with — |
+| Token page | 0 | — |
+
+## Holder shares
+
+| Marker | Icon | Meaning |
+|---|---|---|
+| Top 10 holders | Person with a gear | Share held by the 10 largest holders |
+| Dev holding | Chef hat | Share held by the token's creator |
+| Insiders | Ghost | Share held by insider wallets |
+| Snipers | Crosshair | Share held by wallets that bought in the first blocks |
+| Bundlers | Stacked layers (Trenches), dice (Trending) | Share held by wallets that bought together |
+| Phishing | Fish | Share held by phishing wallets, a wider group that includes insiders |
+| KOL H. | Crown | Share held by tracked KOL wallets. Not coloured. |
+
+## Dev markers
+
+| Marker | Meaning |
+|---|---|
+| DS (chef hat) | Dev sold all. Replaces the dev-holding chip. |
+| Dev wallet age (clock, e.g. 518d) | How long ago the dev wallet was first funded |
+| Dev launches (crown, e.g. 2/14) | The dev's tokens that migrated, out of all they launched |
+
+## Contract checks
+
+A token that hasn't been checked yet shows no chip. An unchecked token never shows as safe.
+
+| Marker | Green ✓ | Red ✗ |
+|---|---|---|
+| NoMint | No one can create more supply | More supply can be minted |
+| Blacklist | Holders can't be frozen | Someone can freeze, seize or pause holders |
+| Tax | — | The token takes a buy or sell tax, e.g. 3% or 3% / 10%. Shows only when above 0. |
+
+## Fees and pairing
+
+| Marker | Meaning |
+|---|---|
+| Tax 0.25% (on the name line) | The total fee of a trade on this token. Hover for the breakdown. A + means part of it isn't known yet. |
+| Fee tile | The pool's trading fee. Not a token tax. |
+| Quote (e.g. USDC) | The pool is paired with this token instead of SOL. |
+
+## Listing markers
+
+| Marker | Meaning |
+|---|---|
+| DEX (blue check) | The token paid for a DEX Screener profile |
+| Boost (lightning) | A DEX Screener boost is running now |
+| DEX Paid | Green: paid. Hover for the amount and CTO (community takeover). Red: unpaid. |
+
+## Wallet activity
+
+| Marker | Meaning |
+|---|---|
+| Pro Traders | Holders that trade through a terminal or bot |
+| Bot Degen (e.g. 12/3%) | Bot wallets holding the token, and their share |
+| Fresh | Fresh wallets holding the token, and their share |
+| FOMO | Wallets flagged FOMO on this token |
+| Smart, Bluechip | Smart-money and bluechip wallets. Shown only when above 0. |
+| Holders | Wallets holding the token. + means at least this many. |
+| Viewers (eye) | People viewing the token now |
+| @handle, followers | The token's X account and its followers |
+
+## Liquidity and lifecycle
+
+| Marker | Meaning |
+|---|---|
+| LP Burned | Liquidity burned or locked for good. Green at 100%. A lock that ends shows yellow, e.g. Locked 100% · unlocks 3d. N/A: no LP token and no lock found. |
+| Low liquidity | Liquidity under $2K (search) |
+| Mayhem countdown | A 24-hour countdown on pump.fun tokens in Mayhem mode. They may be hard to sell near the launch price. |
+| Graduated | Passed its launchpad's graduation point (search) |
+| Bonding % (ring) | Progress up the bonding curve. ~46% means estimated from market cap. |
+| Trending (flame, #3) | Rank on the 1h Trending list (search) |
+
+## Search-only warnings
+
+| Badge | Colour | Meaning |
+|---|---|---|
+| Honeypot | Red | A test sell failed while a test buy worked. You may not be able to sell. |
+| Copycat | Yellow | The token likely copies another. Hover for why. |
+| Likely spam | Yellow | The token likely impersonates another. Hover to see which. |
+| Tax 5% / Tax 5/10% | Yellow | Buy and sell tax, when above 0 |
+
+A missing badge doesn't mean a clean result. Badges only appear when Blink knows the fact.
+
+## Trade badges
+
+In a token page's trade list, icons describe each trade or wallet.
+
+| Badge | Meaning |
+|---|---|
+| First buy | The wallet opened its position with this trade |
+| Dev | The wallet created the token |
+| Sniper | Bought in the first blocks after the pool opened |
+| Insider | Got tokens before or at launch |
+| Bundler | Bought in the same slot as other wallets |
+| Bundled tx | One leg of a multi-leg transaction |
+| Huge value | A trade over $10K |
+| High impact | Moved the price by 10% or more |
+| Top holder | A top-10 holder at the time of the trade |
+
+## Coverage
+
+Solana has every marker. EVM chains show holder shares when the chain's data has them. A marker a chain doesn't provide shows a dash or no chip, never a made-up zero.
+

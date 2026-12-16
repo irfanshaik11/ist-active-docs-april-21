@@ -1,0 +1,51 @@
+---
+title: "Your Blink wallet"
+description: "Understand who holds your keys, what that protects you from and what it doesn't."
+---
+
+# Your Blink wallet
+
+Understand who holds your keys, what that protects you from and what it doesn't.
+
+Every Blink account gets its own wallet the first time you sign in. You never handle a seed phrase, but Blink's servers never hold your keys either.
+
+## Who holds the keys
+
+Your keys are created and stored by Turnkey, a wallet provider. Turnkey keeps them inside secure enclaves: hardware that is walled off from everything else.
+
+| Step | What happens |
+|---|---|
+| Key creation | Inside the enclave. Blink never sees the key. |
+| Key storage | Inside the enclave, encrypted. |
+| Signing a trade | The enclave signs the trade and returns it. The key stays inside. |
+| Export | The key appears only in a secure frame in your browser. Blink's servers never see it. |
+
+Each account's keys are kept apart from every other account's.
+
+## How a trade is signed
+
+When you click **Buy** or **Sell**, the app builds the transaction. Your signed-in session asks the enclave to sign it. Your session can request a signature, but it can't read the key.
+
+## What this protects against
+
+It protects you from:
+
+- A breach of Blink's servers or database exposing your key
+- Anyone at Blink or Turnkey reading your key
+
+It does not protect you from:
+
+- Someone getting into your sign-in method (your Google account or browser wallet). A signed-in attacker can trade from your wallet.
+- An exported key stored somewhere unsafe
+- Being tricked into approving a harmful transaction
+
+:::warning
+Turn on 2-step verification for your Google account. Lock your browser wallet when you're not using it.
+:::
+
+## Related
+
+- [Export your private key](/account/export-key)
+- [Manage multiple wallets](/account/multiple-wallets)
+- [Stay safe](/security/stay-safe)
+

@@ -1,121 +1,83 @@
 ---
 title: "Portfolio"
-description: "Track your balance, open positions, realized PnL and trade history on every chain, and manage your wallets, from one page."
+description: "See what you hold, what you've made or lost, and every trade you've placed."
 ---
 
 # Portfolio
 
-Portfolio shows what you hold, what you have made or lost, and every trade you have placed. Open it at [blinktrade.ai/portfolio](https://blinktrade.ai/portfolio).
+See what you hold, what you've made or lost, and every trade you've placed.
 
-You need to be signed in. If you are not, the page asks you to log in.
+Open Portfolio at [blinktrade.ai/portfolio](https://blinktrade.ai/portfolio). You need to be signed in.
 
 ## The two tabs
 
-The top of the page has two tabs:
+| Tab | What it shows |
+|---|---|
+| Spot | Balance, PnL, positions and trade history. Portfolio opens here. |
+| Wallets | Every wallet on your account. See [Manage multiple wallets](/account/multiple-wallets). |
 
-- **Spot** — your balance, PnL, positions and trade history. This is where the page opens.
-- **Wallets** — every wallet on your account, with balances and actions. See [Managing multiple wallets](/funding/multi-wallet-management).
+## Pick a chain and a time window
 
-## Pick a chain
+- **Chain rail:** click a chain to see your portfolio on it. Portfolio shows one chain at a time.
+- **Time window:** 1d, 7d, 30d or All. It starts on 30d. The PnL chart and trading figures follow it.
 
-Next to the tabs is the chain rail. Click a chain to see your portfolio on that chain. The page shows one chain at a time.
+Which wallets are counted:
 
-The first chips are **Solana**, **BNB**, **Base**, **Ethereum** and **Robinhood**. More EVM chains follow them on the rail: HyperEVM, Arbitrum, Avalanche, Monad, X Layer, Arc, Unichain, Ink, Plasma, MegaETH, Tempo, Stable and Elysium. Pick one of those to see just your holdings on that chain.
+| Chain | Wallets counted |
+|---|---|
+| Solana | The wallets you selected for trading. If none, your primary. |
+| EVM chains | Your EVM primary wallet |
 
-### Which wallets are counted
+## What the Spot tab shows
 
-- **Solana** — the Solana wallets you have selected for trading in the **Wallets** tab. If you have not selected any, your primary Solana wallet.
-- **EVM chains** — your EVM primary wallet.
-
-## Pick a time window
-
-On the right of the same row is the time window: **1d**, **7d**, **30d** or **All**. It starts on **30d**. The PnL chart and the trading figures follow it.
-
-Beside it:
-
-- **Refresh** — reloads your portfolio.
-- **PnL Calendar** — opens a month-by-month calendar of your daily PnL.
-- **Share PnL** — opens a shareable PnL card (see [Share your PnL](#share-your-pnl)).
-
-## Balance, PnL and trading
-
-The Spot tab shows three cards.
-
-**Balance**
-
-- **Portfolio value** — what everything is worth now.
-- **Total PnL (before fees)**
-- **Unrealized PnL** — profit or loss on what you still hold.
-- **In positions** — how much is in tokens.
-- **Balances by chain** — the native coin and dollar-stable balance you hold on each chain.
-
-**Realized PnL**
-
-A chart of the profit or loss you have locked in by selling, over the time window you picked. Beside it are your **Fees** and **Volume** for the same window.
-
-**Trading**
-
-- **Win rate** — the share of closed positions you sold at a profit. Win rate is tracked for Solana only.
-- **Trades** — the number of trades, split into buys and sells.
-- **Points · all-time**
-- **Best position**
-- **Top performers** and **Biggest drawdown** — the coins that did best and worst.
+| Card | Figures |
+|---|---|
+| Balance | Portfolio value, total PnL (before fees), unrealized PnL, amount in positions, balance by chain |
+| Realized PnL | A chart of profit locked in by selling, plus your fees and volume |
+| Trading | Win rate (Solana only), number of trades, best position, top performers, biggest drawdown |
 
 ## Positions
 
-The **Positions** card lists your tokens. It has two tabs:
+| Tab | What it lists |
+|---|---|
+| Holding | Tokens you still hold, with unrealized and realized PnL |
+| Top 100 | Positions you've fully sold, ranked by realized PnL |
 
-- **Holding** — positions you still hold, with unrealized and realized PnL and when you opened them.
-- **Top 100** — positions you have fully sold, ranked by realized PnL.
+Tools above the list:
 
-The tools above the list:
+- **Show Hidden** shows tokens you hid.
+- **Spam** shows likely-spam tokens. They never count in your totals.
+- **Hide Tiny Pool** hides positions in pools under $4,000 of liquidity.
+- **USD / native** switches how values are shown.
+- **Search holdings** finds a token by name or address.
 
-- **Show Hidden** — show tokens you have hidden.
-- **Spam** — show tokens flagged as likely spam. They never count in your totals.
-- **Hide Tiny Pool** — hide positions whose pool holds under $4,000 of liquidity.
-- **USD** / native toggle — show values in dollars or in the chain's native coin.
-- **Search holdings** — find a token by name or address.
+## Sell from Portfolio
 
-### Sell from Portfolio
+1. On the **Holding** tab, find the token.
+2. Click **Sell**.
+3. Pick 25%, 50% or 100%, or type a percentage.
+4. Click **Sell N%**.
 
-To sell a position:
-
-1. Find the token on the **Holding** tab.
-2. Click **Sell** on its row.
-3. Pick **25%**, **50%** or **100%**, or type your own percentage.
-4. Click **Sell N%** to confirm.
-
-To hide a token you don't want to see, click **Hide** on its row. Turn on **Show Hidden** to see it again, and click **Unhide** to bring it back.
+To hide a token, click **Hide**. Turn on **Show Hidden** and click **Unhide** to bring it back.
 
 ## History
 
-The **History** card has two tabs:
-
-- **Trades** — every buy and sell, with the amount, age and a link to view it on the chain's explorer.
-- **Transfers** — tokens and coins sent to or from your wallet.
+| Tab | What it lists |
+|---|---|
+| Trades | Every buy and sell, with amount, age and an explorer link |
+| Transfers | Coins and tokens sent to or from your wallet |
 
 ## Share your PnL
 
-To share a PnL card:
-
 1. Click **Share PnL** at the top of the page.
-2. Pick a background (**Moon**, **Poolside** or **Terminal**), or upload your own image or video.
-3. Choose what to do with it:
-   - **Post** — opens a post on X with your card.
-   - **Copy** — copies the card image.
-   - **Text** — copies a text summary.
-   - **Save** — downloads the image.
+2. Pick a background (Moon, Poolside or Terminal), or upload your own image or video.
+3. Choose **Post** (opens X), **Copy** (copies the image), **Text** (copies a summary) or **Save** (downloads it).
 
-The link in your post carries your referral code, if you have one.
+If you have a referral code, the link in your post carries it.
 
-To share a single position, click **Share** on a trade in **History**, or use the PnL card button on a row in **Holding**.
+To share one position, click **Share** on a trade in History, or the PnL card button on a row in Holding.
 
-## PnL Calendar
+## PnL calendar
 
-Click **PnL Calendar** to see your PnL for each day of the month, for the chain you are viewing. Use it to spot your best and worst days.
+Click **PnL Calendar** to see your PnL for each day of the month on the chain you're viewing.
 
-## What to read next
-
-- [Managing multiple wallets](/funding/multi-wallet-management)
-- [Deposits](/funding/deposits)
-- [Your first trade](/getting-started/first-trade)

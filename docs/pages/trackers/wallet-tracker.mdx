@@ -1,0 +1,92 @@
+---
+title: "Wallet tracker"
+description: "Watch any wallet and see its buys and sells almost as they happen."
+---
+
+# Wallet tracker
+
+Watch any wallet and see its buys and sells almost as they happen.
+
+Open **Trackers** in the top menu. The page has **Wallets**, **Live Trades**, **Monitor**, **KOLs** and **Copy Trades** tabs, plus a **Social** panel.
+
+:::note
+Tracking is watch-only. It never trades for you. To copy a wallet's trades, use [Copy trade](/trackers/copy-trade).
+:::
+
+## Add a wallet
+
+1. Pick the chain in the header.
+2. On the **Wallets** tab, click **Add Wallet**.
+3. Paste the address.
+4. Optionally, add a name and an emoji.
+5. Save.
+
+Blink starts watching it within about 30 seconds. It also loads the wallet's last 10 or so transactions, so you have history right away.
+
+You can also load Blink's curated list of smart-money wallets in one click. They count toward your limit.
+
+## Limits and formats
+
+| Limit | Value |
+|---|---|
+| Wallets per chain | 500 |
+| Addresses per bulk import | 500 |
+
+| Chain | Address format |
+|---|---|
+| Solana | 32 to 44 characters |
+| EVM chains | `0x…`, 42 characters |
+
+The same address can't be added twice on one chain. Your list is separate for each chain.
+
+## Supported chains
+
+Solana, Ethereum, Base, BNB Chain and Robinhood Chain.
+
+## What each trade shows
+
+| Field | What it is |
+|---|---|
+| Wallet | Address, plus your name and emoji |
+| Side | Buy or sell |
+| Token | Ticker, name and address |
+| Amount | Tokens bought or sold |
+| Cost / proceeds | SOL and USDC moved |
+| Price and market cap | At the time of the trade |
+| Transaction | A link to it on-chain |
+
+Names and emojis are private to you.
+
+## How fast trades appear
+
+| Step | Timing (Solana) |
+|---|---|
+| Blink checks each wallet | About every 10 seconds |
+| Trades shown live | Only if they happened in the last 30 seconds |
+| Holdings refresh | Every 5 minutes |
+
+A trade older than 30 seconds when Blink finds it skips the live feed but is saved to history. History is always complete. The live feed is best effort.
+
+## Mute a wallet
+
+Each wallet has a mute switch. A muted wallet still saves every trade to history, but nothing pops up live.
+
+## History
+
+You can look back 90 days, up to 500 rows at a time, newest first. History only includes successful swaps. Plain transfers and failed transactions aren't shown.
+
+## Remove a wallet
+
+Click remove on its row. Blink stops watching it right away. Trades saved while you watched it stay in history for 90 days.
+
+## FAQ
+
+**I see a trade in history that never showed live.**
+Blink found it more than 30 seconds after it happened. That's expected.
+
+**The feed went quiet.**
+Check the chain in the header. Check that not every wallet is muted. If both are fine, close and reopen Trackers.
+
+**A new wallet shows nothing.**
+Wait about a minute for its recent history to load.
+

@@ -45,6 +45,11 @@ if (onVercel) {
     headers: { Location: `${NEW_HOME}/$1` },
   }))
   routes.push({ src: '^/$', status: 308, headers: { Location: `${BASE}` } })
+  // Pages renamed, merged or retired in the Blink docs rewrite keep their old URLs alive.
+  const moved = JSON.parse(readFileSync(new URL('./redirects.json', import.meta.url), 'utf8'))
+  for (const [from, to] of Object.entries(moved)) {
+    routes.push({ src: `^${BASE}/${from.replace(/[.]/g, '\\.')}/?$`, status: 308, headers: { Location: `${BASE}/${to}` } })
+  }
   routes.push({ handle: 'filesystem' })
   writeFileSync('.vercel/output/config.json', JSON.stringify({ version: 3, routes }, null, 2))
   console.log(`postbuild: moved output under ${BASE}/, redirecting ${RETIRED_HOSTS.join(', ')}`)
