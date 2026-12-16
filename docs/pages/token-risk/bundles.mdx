@@ -1,0 +1,48 @@
+---
+title: "Bundles"
+description: "Learn how Blink spots coordinated buying and how to read the bundler share."
+---
+
+# Bundles
+
+Learn how Blink spots coordinated buying and how to read the bundler share.
+
+A bundle is a group of buys from different wallets in the same Solana slot. It's usually coordinated: one person or a small group buys supply cheaply before others can react.
+
+Blink flags those wallets. The bundler share is how much of the supply they hold now.
+
+## How Blink detects bundles
+
+- **Several wallets, one slot.** Two or more wallets each buy a meaningful amount in the same slot. Dust buys don't count.
+- **Buy-and-sell isn't a bundle.** A wallet that also sold in the same slot isn't counted.
+- **The dev is checked too.** A dev who bundles their own launch is flagged.
+- **Any time, not just launch.** Bundling often happens later, when a token starts to run.
+- **Stricter after migration.** On a permanent pool, a slot needs more wallets and volume to count.
+- **Flags stick.** A wallet flagged as a bundler stays flagged for that token.
+
+## Where you see it
+
+| Where | What you see |
+|---|---|
+| Trenches cards | A bundler chip. Hover for the share and wallet count. |
+| Trending | A bundler chip in the Token Info column |
+| Search | A Bundled badge with the share |
+| Token page | The Bundlers (n) tile |
+| Trade list | A Bundler badge on those wallets' trades |
+
+The chip turns red above 5%.
+
+## How to read it
+
+| Bundler share | What it suggests |
+|---|---|
+| Near zero | Buying looks organic on this signal |
+| Above 5% (red) | A real part of the supply came in through coordinated buying. Check snipers, insiders and the dev before you trade. |
+| High, with a high top 10 share | Coordinated buying held by a small group. Treat it as dump risk. |
+
+## Limits
+
+- **It's not a rug detector.** A zero share doesn't mean safe.
+- **It's built for Solana.** EVM chains show a share only when the chain's data includes it.
+- **It isn't perfect.** Some bundles are missed and some wallets are flagged by mistake.
+

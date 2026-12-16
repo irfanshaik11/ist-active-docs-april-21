@@ -1,0 +1,60 @@
+---
+title: "Quick-buy presets"
+description: "Save your trade settings so you can buy in one click."
+---
+
+# Quick-buy presets
+
+Save your trade settings so you can buy in one click.
+
+Blink gives you three presets: **P1**, **P2** and **P3**. Each stores a full set of trade settings. The active preset drives every quick-buy button in Trenches, Trending, search, the watchlist and the wallet tracker.
+
+## What a preset stores
+
+| Setting | What it controls |
+|---|---|
+| Buy amount | SOL spent per quick buy |
+| Sell % | Default share sold by quick-sell buttons |
+| Slippage | Most the price can move before the trade fails |
+| Priority fee | SOL tip to validators for faster inclusion |
+| MEV mode | Off, Reduced or Secure. Solana only. See [MEV protection](/spot/mev-protection). |
+| Custom RPC | Your own RPC endpoint. Solana only. |
+
+Presets are saved to your account and sync when you sign in.
+
+## Set up a preset
+
+1. Open the **Quick Buy** settings (the gear on a quick-buy button, or on the token page).
+2. Pick **P1**, **P2** or **P3**.
+3. Enter the buy amount and sell %.
+4. Enter slippage and priority fee.
+5. Pick an MEV mode (Solana only).
+6. Optionally add a custom RPC (Solana only).
+7. Click **Save**.
+
+## Switch presets
+
+Click a preset tab. Every quick buy after that uses it, with no reload.
+
+## An example setup
+
+There's no right answer. One common layout:
+
+| Preset | Amount | Slippage | Use case |
+|---|---|---|---|
+| P1 | 0.05 SOL | 15% | Small test buys on new tokens |
+| P2 | 0.25 SOL | 20% | Normal size on trending tokens |
+| P3 | 1.0 SOL | 25% | High-conviction buys on liquid pools |
+
+Adjust the amounts for your own bankroll.
+
+## On EVM chains
+
+Ethereum, Base, BNB Chain and Robinhood Chain each have one preset with slippage and gas (auto or manual). They don't have MEV mode or custom RPC.
+
+Other EVM chains use fixed buy amounts and sell percentages instead of presets.
+
+:::note
+If a preset's slippage or priority fee is unusually high, Blink asks you to confirm before the quick buy goes through.
+:::
+

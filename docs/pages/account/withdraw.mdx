@@ -1,0 +1,53 @@
+---
+title: "Withdraw"
+description: "Send funds from your Blink wallet to any external address."
+---
+
+# Withdraw
+
+Send funds from your Blink wallet to any external address.
+
+## Send funds out
+
+1. Pick the chain in the header: Solana, Ethereum, Base, BNB Chain or Robinhood Chain.
+2. Make sure the wallet you want to send from is selected in the header.
+3. Click your account in the header, then **Withdraw**.
+4. Enter the amount.
+5. Paste the destination address.
+6. Check the address character by character.
+7. Confirm.
+
+## Fees
+
+| Chain | Fee |
+|---|---|
+| Solana | 0.0005 SOL flat per withdrawal, whatever the amount |
+| EVM chains | Network gas, paid in the chain's native coin |
+
+The fee comes from the wallet you're sending from. If the balance can't cover the amount plus the fee, the withdrawal is rejected.
+
+## Address checks
+
+| Chain | Expected format |
+|---|---|
+| Solana | 32 to 44 characters (Base58) |
+| EVM chains | Starts with `0x`, then 40 characters |
+
+Blink blocks an address in the wrong format. It cannot stop you sending to a valid address on the wrong chain.
+
+:::danger
+Withdrawals can't be reversed. Paste the address fresh each time. Some malware swaps copied addresses.
+:::
+
+## Check a withdrawal
+
+The Withdraw tab has a history. Each row shows the address, amount, chain, status (pending, completed or failed) and a link to the transaction.
+
+## Common errors
+
+| Error | What to do |
+|---|---|
+| Insufficient balance | Lower the amount. Token withdrawals also need native coin for gas. |
+| Invalid address | Check the address matches the chain you picked. |
+| Network congestion | Wait a minute and try again. |
+

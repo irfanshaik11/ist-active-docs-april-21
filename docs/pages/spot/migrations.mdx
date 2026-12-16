@@ -1,0 +1,43 @@
+---
+title: "Migrations"
+description: "Know what happens when a token graduates from its bonding curve, and how Blink keeps your trades working."
+---
+
+# Migrations
+
+Know what happens when a token graduates from its bonding curve, and how Blink keeps your trades working.
+
+When a bonding-curve token hits its graduation point, its liquidity moves to a permanent pool. Trading on the old curve stops.
+
+| From | Usually to |
+|---|---|
+| Pump.fun bonding curve | PumpSwap |
+| Meteora DBC | Meteora AMM V1 or V2 |
+
+Blink handles the switch for you.
+
+## Buying graduated tokens
+
+Quick buys in the **Migrated** column of [Trenches](/finding-tokens/trenches) go straight to the new pool.
+
+## If a token graduates while you hold it
+
+1. You click **Sell**.
+2. Blink checks the live pool.
+3. If the pool changed, the sell goes to the new pool.
+
+If your screen was showing old pool data, you see "Pool has migrated. Refresh the page." Your sell still goes through. Refresh to see the correct price and figures.
+
+## Watchlist and limit orders
+
+- **Watchlist:** quick buys check the live pool first, so old bookmarks still work.
+- **Limit orders:** they use the pool that is live when they fire, not when you placed them.
+
+## Signs you missed a migration
+
+- The price looks frozen and the chart stops moving
+- A sell returns a graduated-pool error
+- The token disappeared from New or Soon
+
+Refresh the page. The token now shows in the Migrated column.
+

@@ -1,0 +1,55 @@
+---
+title: "Slippage and priority fees"
+description: "Choose how much price movement you accept and how fast your trade lands."
+---
+
+# Slippage and priority fees
+
+Choose how much price movement you accept and how fast your trade lands.
+
+Every Solana trade has two settings. **Slippage** is how much the price may move. **Priority fee** is how fast you want it included.
+
+## Slippage
+
+Slippage is the most the price can move between your click and the trade landing. If it moves more, the trade fails.
+
+| Setting | Value |
+|---|---|
+| Default | 20% |
+| Maximum | 100% |
+
+On memecoins, slippage under 10% often fails when prices move fast. A typical range is 15 to 25%.
+
+:::warning
+Higher slippage makes a trade more likely to land, but at a possibly worse price. If you enter a very high value, Blink shows a **High Slippage Warning** before the trade goes through.
+:::
+
+## Priority fee
+
+A tip in SOL paid to the Solana validator that includes your trade. A higher tip means earlier inclusion. It is not Blink revenue.
+
+| Level | Effect |
+|---|---|
+| Low | Cheaper, but may land later or fail when the network is busy |
+| Default | Fine for most trades |
+| High | Faster inclusion when racing for a fill |
+
+If you enter an unusually high tip, such as 0.1 SOL by mistake, Blink shows a **High Priority Fee Warning** first.
+
+## Where to set them
+
+| Place | Applies to |
+|---|---|
+| Quick-buy preset | Every quick buy using that preset |
+| Token page, advanced settings | Your next market or limit order from that page |
+
+[Limit orders](/spot/limit-orders) keep the settings from when you placed them.
+
+## Suggested settings
+
+| Situation | Slippage | Priority fee |
+|---|---|---|
+| Fresh Pump.fun launch | 20–30% | Medium to high |
+| Liquid, graduated pool | 10–20% | Default |
+| Selling a thin position | 20%+ | Default |
+

@@ -1,0 +1,61 @@
+---
+title: "Trade from several wallets"
+description: "Send one trade from several of your wallets at the same time."
+---
+
+# Trade from several wallets
+
+Send one trade from several of your wallets at the same time.
+
+One click splits your trade across the wallets you select. Use it to spread a large order or to buy fresh launches from several addresses.
+
+## Trade from several wallets
+
+1. On the token page, open the wallet selector in the trade panel.
+2. Select more than one wallet. The button changes to **Buy from N wallets** (or **Sell**).
+3. Pick how to split the amount.
+4. Click the button.
+
+To leave a wallet out of one trade, untick it in the selector.
+
+## How the amount is split
+
+| Strategy | How it works |
+|---|---|
+| Proportional | Each wallet trades in line with its balance. Recommended. |
+| Equal | Every wallet trades the same amount. Wallets that can't afford it are skipped. |
+| Greedy | Fills from the largest wallet first, then moves down |
+| Auto | Blink picks one of the above for you |
+
+## Minimum per wallet
+
+:::warning
+On Solana, a wallet needs about 0.0035 SOL to take part (trade amount plus fees and a reserve). Wallets below that are skipped without a message.
+:::
+
+If you select 10 wallets and 4 are too low, the trade runs from 6.
+
+## How many wallets
+
+| Wallets | What to expect |
+|---|---|
+| 2–4 | Fast and almost always succeeds |
+| 5–10 | Recommended maximum |
+| More than 10 | Works, but slower and more likely to partly fail |
+
+On Solana, wallets trade one after another. More wallets take longer.
+
+## Partial fills
+
+Each wallet's trade stands alone. You might see:
+
+- All succeed
+- Some succeed, some fail. The successful ones are not reversed.
+- All fail, usually a pool problem such as no liquidity or slippage too tight
+
+The result shows each wallet's amount, transaction and status, plus totals. Failed rows show a reason, such as `SLIPPAGE_EXCEEDED` or `INSUFFICIENT_BALANCE`.
+
+:::note
+If you need all-or-nothing, trade from one wallet instead.
+:::
+

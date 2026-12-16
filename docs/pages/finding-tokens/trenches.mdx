@@ -1,0 +1,71 @@
+---
+title: "Trenches"
+description: "Watch new launchpad tokens live, from launch to graduation."
+---
+
+# Trenches
+
+Watch new launchpad tokens live, from launch to graduation.
+
+Trenches is a live feed of launchpad tokens. Prices, market caps, liquidity, bonding progress and trade counts update as trades happen. Open it from **Trenches** in the top menu.
+
+## The three columns
+
+| Column | What's in it |
+|---|---|
+| New | Tokens just launched on a supported launchpad. They are still on the bonding curve. |
+| Soon | Tokens at 80% or more of their bonding curve. They are close to graduating. |
+| Migrated | Tokens that have graduated. Trades now go to their permanent pool. |
+
+Launchpads covered on Solana: Pump.fun, Raydium (including Launchpad) and Meteora.
+
+## How tokens move between columns
+
+| Move | When it happens |
+|---|---|
+| New → Soon | The bonding curve reaches 80%. |
+| Soon → Migrated | Blink sees the actual migration on-chain. |
+
+A token is marked Migrated only when the migration really happens. A token at 99% is still in Soon. This stops you trading a token that looks migrated but still trades on its curve.
+
+Migrated is permanent. A token never leaves that column.
+
+If a large sell drops a token below 80% after it reached Soon, it doesn't move back on screen.
+
+## What each card shows
+
+- Name, ticker, logo and contract address
+- Price, market cap and liquidity
+- Bonding progress, while on the curve
+- Volume and trade counts
+- Risk chips: top 10, dev, sniper, insider and bundler shares. See [Markers and badges](/token-risk/markers).
+- A quick-buy button
+
+## What you can do from a card
+
+- **Quick buy** at your active preset. See [Quick-buy presets](/spot/presets).
+- **Star** it to add it to your [Watchlist](/finding-tokens/watchlist).
+- **Click** it to open the token page.
+
+## Choose which chips cards show
+
+1. Click **Display**.
+2. Open **Row elements**.
+3. Turn items on or off under **Audit** and **Trader**.
+
+All chips are on by default.
+
+## How to work the board
+
+1. Scan **New** for names, images and early volume.
+2. Watch **Soon** for tokens about to graduate.
+3. Trade **Migrated** once a token is on its permanent pool.
+
+## FAQ
+
+**Why is a token still in New when it looks migrated?**
+Blink waits for the on-chain migration, not a percentage. Until then, the token stays in New or Soon.
+
+**Does Trenches show every token?**
+No. It shows tokens from the supported launchpads. Use [Search](/finding-tokens/search) or [Trending](/finding-tokens/trending) for others.
+

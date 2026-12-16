@@ -1,0 +1,68 @@
+---
+title: "How spot trading works"
+description: "Understand what happens between clicking Buy and getting your tokens."
+---
+
+# How spot trading works
+
+Understand what happens between clicking Buy and getting your tokens.
+
+You enter an amount, pick buy or sell and confirm. Blink finds the token's active pool, picks the right protocol and sends the trade. You never choose the pool yourself.
+
+## Where you can trade from
+
+- **Token page:** chart, Token Info and the full trade panel
+- **Quick buy** in Trenches, Trending, search, your watchlist and the wallet tracker
+
+## What happens when you click Buy
+
+1. Blink checks your balance, slippage and the pool.
+2. It finds the token's active pool.
+3. It builds the transaction for that pool's protocol.
+4. Your wallet signs it. See [Your Blink wallet](/account/wallet).
+5. The transaction is sent to the chain.
+6. Once confirmed, the trade is recorded and your [Portfolio](/account/portfolio) updates.
+
+## Solana pools Blink trades on
+
+| Protocol | Covers |
+|---|---|
+| Pump.fun | Tokens still on the bonding curve |
+| PumpSwap | Graduated Pump.fun tokens |
+| Raydium CPMM, CLMM, Launchpad | Raydium pools |
+| Meteora DBC | Meteora bonding curves |
+| Meteora AMM V1, V2 | Meteora pools, including graduated DBC tokens |
+| Meteora DLMM | Meteora dynamic pools |
+| MoonShot | MoonShot launches |
+
+## How Blink picks the pool
+
+1. It looks up the token's pools.
+2. It drops pools with less than about $50 of liquidity.
+3. It picks the pool with the best liquidity and fit.
+4. If a pool has graduated, it switches to the new one.
+
+If you trade from the Migrated column, the watchlist or a limit order, Blink already knows the pool and uses it directly. If that pool turns out to be stale, it looks again.
+
+## What you get back
+
+On success:
+
+- Tokens received (buys) or coins received (sells)
+- A transaction link
+- One link per wallet, if you traded from several
+- An updated position with live PnL
+
+On failure: an error code and a reason in plain words.
+
+| Error | What it means | What to do |
+|---|---|---|
+| `NO_ACTIVE_POOL` | No pool above the liquidity floor | Wait a minute and retry, or check the token |
+| `POOL_GRADUATED` | The pool graduated during your trade | Retry. Blink routes to the new pool. |
+| Insufficient balance | Not enough for the trade plus fees | Add funds or lower the amount |
+| Slippage exceeded | The price moved more than your slippage | Retry, or raise slippage carefully |
+
+:::note
+On Pump.fun bonding-curve buys, you get a response right away. The position may take a second or two to appear in your Portfolio.
+:::
+

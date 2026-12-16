@@ -1,93 +1,82 @@
 ---
 title: "Your first trade"
-description: "End-to-end walkthrough for your first Solana spot trade on Blink — find a token, buy, confirm, and see it in your portfolio."
+description: "Go from a funded wallet to your first Solana memecoin position, then sell it."
 ---
 
 # Your first trade
 
-This is the complete path from signup to your first position. It takes under two minutes.
+Go from a funded wallet to your first Solana memecoin position, then sell it.
 
 ## Before you start
 
 You need:
-- A signed-in account ([Sign up and sign in](/getting-started/signup))
-- **SOL in your Blink wallet** — [deposit SOL](/funding/deposits) or buy with fiat through the [onramp](/funding/onramp).
 
-::: info Minimum SOL
-You need at least the buy amount **plus ~0.002 SOL** for network fees and, on first-time buys of a token, a one-time Solana account creation cost. A small buffer (e.g., 0.01 SOL) is safer.
+- A Blink account. See [Sign up and sign in](/getting-started/sign-up).
+- SOL in your Blink wallet. See [Deposit](/account/deposit).
+
+:::note
+Keep the buy amount plus about 0.002 SOL for network fees. Your first buy of a token also pays a small one-time account cost. A buffer of 0.01 SOL is safer.
 :::
 
-## Step 1 — Find a token
+## Step 1: Find a token
 
-Three ways:
+Use any of these:
 
-- **Pulse** — live feed of new, graduating, and migrated tokens at [blinktrade.ai/pulse](https://blinktrade.ai/pulse)
-- **Discover** — trending, new pairs, DEX-listed tokens at [blinktrade.ai/discover](https://blinktrade.ai/discover)
-- **Search** — click the search icon in the header and type a name, symbol, or paste a contract address
+- [Trenches](/finding-tokens/trenches) for new and graduating launches.
+- [Trending](/finding-tokens/trending) for ranked lists.
+- [Search](/finding-tokens/search) in the header. Type a name or ticker, or paste a contract address.
 
-Click any token to open its trade page.
+Click a token to open its token page.
 
-## Step 2 — Review the token
+## Step 2: Check the token
 
-The right panel on every trade page shows safety metrics that matter for memecoins:
+Look at [Token Info](/token-risk/token-info) on the token page before you buy. The key figures:
 
-| Metric | What it means |
+| Figure | What it tells you |
 |---|---|
-| **Sniper %** | How much of the supply is held by wallets that bought in the first seconds after launch. High = risk of coordinated dump. |
-| **Bundler %** | Supply held by wallets that bought in the same block. High = likely coordinated, often rug risk. |
-| **Insider %** | Supply held by wallets connected to the deployer. |
-| **Top-10 holder %** | Concentration in the largest 10 wallets. High concentration = higher rug / dump risk. |
-| **Total holders** | Unique addresses holding the token. |
+| Top 10 H. | How much of the supply the 10 largest wallets hold. High means dump risk. |
+| Snipers H. | Supply held by wallets that bought in the first blocks. |
+| Bundlers | Supply held by wallets that bought together in the same slot. Often coordinated. |
+| Insiders | Supply held by insider wallets. |
+| Holders | How many wallets hold the token. |
 
-Look for duplicate-image warnings and similar-token flags in the right panel — these catch common rug patterns where scammers reuse a successful token's logo.
+Also check for copycat warnings. See [Copycats and reused logos](/token-risk/copycats).
 
-## Step 3 — Buy
+## Step 3: Buy
 
-On the trade page, the buy panel is on the right. Make sure **Market** is selected (not Limit).
+1. In the trade panel on the right, make sure **Market** is selected.
+2. Enter the amount in SOL, for example `0.1`.
+3. Click the settings gear and check slippage and priority fee. The default slippage is 20%.
+4. Click **Buy**.
 
-1. Enter the amount in **SOL** (e.g., `0.1`).
-2. Review your **slippage** and **priority fee** under the settings gear:
-   - **Slippage**: default 20%. Memecoin prices move fast; lower slippage often fails. 15–25% is typical.
-   - **Priority fee**: the tip paid to Solana validators. Higher = faster inclusion. Default is safe.
-3. Click **Buy**.
+If your slippage or priority fee is unusually high, Blink asks you to confirm first.
 
-If the slippage or priority fee is unusually high, you'll see a confirmation dialog before the trade submits.
+## Step 4: Check the result
 
-::: tip Quick-buy presets
-If you plan to trade a lot, set up [Quick-buy presets](/trading/solana-spot/quick-buy-presets) *(coming soon)*. You can buy directly from Pulse or Discover with one click, no trade page needed.
+When the trade lands, you see:
+
+- The tokens you got and the SOL you spent
+- A link to the transaction on Solscan
+- The new position in your [Portfolio](/account/portfolio)
+
+Blink picks the right pool for you. If no pool has enough liquidity, you see `NO_ACTIVE_POOL`. Wait a minute and try again.
+
+## Step 5: Sell
+
+1. Open **Portfolio**.
+2. On the **Holding** tab, find the token and click **Sell**.
+3. Pick 25%, 50% or 100%, or type a percentage.
+4. Click **Sell N%** to confirm.
+
+Your realized PnL is recorded when you sell.
+
+:::warning
+Memecoins can lose most of their value in minutes. Trade only what you can afford to lose.
 :::
-
-## Step 4 — Confirm
-
-The trade executes on-chain. You'll see:
-
-- A success toast with the **token amount received** and **SOL spent**
-- A link to view the transaction on **Solscan**
-- The position appears in your **Portfolio**
-
-Blink automatically routes the trade to the right DEX for that token — Pump.fun bonding curve, PumpSwap, Raydium (CPMM, CLMM, or Launchpad), Meteora (DBC, AMM, or DLMM), or MoonShot. You don't pick the DEX; the backend finds the pool with liquidity.
-
-If the token has no active pool with sufficient liquidity, you'll see an error like `NO_ACTIVE_POOL`. Try again in a minute — a new pool may be indexing — or search for a different token.
-
-## Step 5 — Track and sell
-
-Go to [Portfolio](https://blinktrade.ai/portfolio) to see your position on the **Holding** tab.
-
-- **Unrealized PnL** updates live as the price moves.
-- To **sell**, click **Sell** on the position's row, pick **25%**, **50%** or **100%** (or type a percentage), then click **Sell N%**.
-- **Realized PnL** is recorded when you sell.
-
-See [Portfolio](/account/portfolio) for everything else on that page.
-
-## What just happened in the background
-
-- Your buy earned **Credits** toward your Airdrop Genesis rank
-- A share of the platform fee came back to you as **SOL cashback** (rate depends on your rank — starts at 10%, up to 35% at Titan)
-- The trade is on the public leaderboard counting toward your volume and PnL rankings
 
 ## What to read next
 
-- [Limit orders](/trading/solana-spot/limit-orders) *(coming soon)* — set a market-cap target instead of buying immediately
-- [Quick-buy presets](/trading/solana-spot/quick-buy-presets) *(coming soon)* — one-click trading from Pulse
-- [How Credits, Ranks & Rewards work](/credits) — the full Airdrop Genesis mechanics
-- [Pulse feed](/discovery/pulse) *(coming soon)* — how to read the three-column live feed
+- [Market orders](/spot/market-orders)
+- [Quick-buy presets](/spot/presets)
+- [Slippage and priority fees](/spot/slippage-priority-fees)
+

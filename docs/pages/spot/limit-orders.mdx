@@ -1,0 +1,63 @@
+---
+title: "Limit orders"
+description: "Set a buy or sell that runs automatically when a token reaches a market cap."
+---
+
+# Limit orders
+
+Set a buy or sell that runs automatically when a token reaches a market cap.
+
+:::warning
+Limit orders trigger on **market cap in USD**, not price. Enter the market cap you want, above or below the current one.
+:::
+
+## Place a limit order
+
+1. Open the token page.
+2. Click the **Limit** tab.
+3. Enter the amount: SOL to buy, or a percentage or token amount to sell.
+4. Enter the **Target Market Cap** in USD.
+5. Confirm.
+
+While you're on the Limit tab, the chart shows a line at your target.
+
+## Example
+
+A token is at $400K market cap. You want to sell half if it reaches $1M.
+
+| Field | Value |
+|---|---|
+| Tab | Limit |
+| Side | Sell |
+| Amount | 50% |
+| Target Market Cap | 1000000 |
+
+When the market cap reaches $1M, Blink sends your sell.
+
+## How fast it fills
+
+Blink checks each order every 5 seconds. Expect up to 5 seconds between your target being hit and the trade being sent. If a fill fails, Blink retries up to 3 times, then marks the order **Failed**.
+
+## Settings are saved when you place the order
+
+Your slippage and priority fee are saved when you place the order. Changing your presets later doesn't change open orders. To change them, cancel the order and place a new one.
+
+## Manage your orders
+
+The **Limit Orders** panel on the token page lists your orders with their target, direction, amount and status: **Active**, **Executed**, **Cancelled** or **Failed**. Filled orders show the transaction.
+
+To cancel, click **Cancel** next to an active order.
+
+## Where limit orders work
+
+Solana only. EVM chains offer market orders for now.
+
+## What can go wrong
+
+| Situation | What happens |
+|---|---|
+| The pool migrates before the target | The order uses the live pool when it fires |
+| Liquidity dries up | The sell may fail. Blink retries up to 3 times. |
+| Not enough SOL when it fires | The order fails |
+| The target is never reached | The order stays active until you cancel it |
+

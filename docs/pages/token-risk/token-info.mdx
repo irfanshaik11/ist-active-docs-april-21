@@ -1,0 +1,61 @@
+---
+title: "Token Info"
+description: "Read the risk figures on a token page before you buy."
+---
+
+# Token Info
+
+Read the risk figures on a token page before you buy.
+
+Every token page has a **Token Info** section. It shows who holds the token and whether its contract is risky. It's open by default. Hover any tile to see what it measures. Click the refresh icon to reload the figures.
+
+## The tiles
+
+| Tile | What it shows |
+|---|---|
+| Top 10 H. | Share of supply held by the 10 largest holders |
+| Dev H. | Share held by the token's creator. Hover for the dev wallet, what it bought and sold, its balance and where it was funded from. |
+| Snipers H. (n) | Share held by wallets that bought in the first blocks, and how many there are. Hover to see who still holds. |
+| Insiders (n) | Share held by insider wallets, and how many |
+| Bundlers (n) | Share held by wallets that bought together in one slot, and how many. See [Bundles](/token-risk/bundles). |
+| LP Burned | Share of the pool's liquidity that is burned or locked. A lock that ends shows when it unlocks. |
+| Holders | Wallets holding the token. A + means at least this many. |
+| Pro Traders | Holders that trade through a terminal or bot |
+| Dex Paid | Whether a DEX Screener profile was paid for, and how much |
+
+:::note
+A tile showing — means the figure isn't known. It never means zero.
+:::
+
+## Solana token warnings
+
+On Solana, a yellow warning appears under the tiles if the token uses a risky Token-2022 extension.
+
+| Warning | What it means for you |
+|---|---|
+| Transfer hook | Custom code runs on every transfer. It can block or tax sells. |
+| Permanent delegate | Someone can move or burn your tokens at any time. |
+| Default frozen | New holders start frozen until an authority unfreezes them. |
+| Non-transferable | The token can't be sent or sold. |
+| Pausable | Someone can pause all transfers. |
+| Transfer fee X% | A fee is taken on every transfer, including sells. |
+
+## Coverage by chain
+
+| Chain | What you get |
+|---|---|
+| Solana | The full Token Info section |
+| BNB Chain, Base, Ethereum, Robinhood Chain | Top 10, dev, snipers, insiders, bundlers, KOL share, LP Burned, NoMint, Blacklist, Tax, wallet types and dev tiles |
+
+On EVM chains, NoMint and Blacklist read the contract's owner and blacklist functions.
+
+## Where else you see these figures
+
+- **Trenches cards:** chips for top 10, dev, insider, sniper and bundler shares. On Solana, also NoMint, Blacklist and Tax.
+- **Trending rows:** a Token Info column with the main shares.
+- **Search results:** snipers, bundled and top 10 shares, plus warnings such as Honeypot and Copycat.
+
+:::warning
+These figures are signals, not verdicts. A clean token can still fail. Check the chart, top traders and copycats too.
+:::
+
