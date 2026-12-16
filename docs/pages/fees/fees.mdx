@@ -11,7 +11,8 @@ See every fee you can pay on Blink, who receives it and how cashback lowers it.
 
 | Fee | Amount | Paid to |
 |---|---|---|
-| Blink platform fee (memecoin spot, every chain) | 0.55% of the trade's value, on both buys and sells | Blink |
+| Blink platform fee (memecoin spot, Solana) | 1% of the trade's value, on both buys and sells. 0.45% of the trade comes straight back as base cashback, so you pay 0.55% before your tier cashback. | Blink |
+| Blink platform fee (memecoin spot, EVM chains) | 1% of the trade's value, on both buys and sells | Blink |
 | Pool fee | Set by each pool. Already in your quote. | The pool |
 | Priority fee (Solana) | You choose. See [Slippage and priority fees](/spot/slippage-priority-fees). | Validators |
 | MEV tip (Solana, optional) | You choose | Block builders |
@@ -21,16 +22,17 @@ The platform fee shows in the trade preview before you confirm. Priority fees an
 
 ## What you actually pay
 
-Cashback pays part of the 0.55% back to you, based on your 30-day volume. Your effective fee:
+Cashback pays part of the fee back to you, based on your 30-day volume. On Solana you first get the 0.45% base cashback, then your tier's share of the other 0.55%. On EVM chains your tier's share is of the whole 1%. Your effective fee:
 
-| Tier | 30-day volume | Cashback | Effective fee |
-|---|---|---|---|
-| Bronze | Under $50K | 25% | 0.41% |
-| Silver | $50K – $250K | 35% | 0.36% |
-| Gold | $250K – $1M | 45% | 0.30% |
-| Diamond | Over $1M | 55% | 0.25% |
+| Tier | 30-day volume | Cashback | Effective fee (Solana) | Effective fee (EVM) |
+|---|---|---|---|---|
+| Degen | Under $50K | 25% | 0.41% | 0.75% |
+| Warrior | $50K – $250K | 35% | 0.36% | 0.65% |
+| Gladiator | $250K – $1M | 45% | 0.30% | 0.55% |
+| Commander | Over $1M | 55% | 0.25% | 0.45% |
+| Titan | Founding traders, set by the team | 65% | 0.19% | 0.35% |
 
-Early users may qualify for a higher rate: contact the team in the Telegram group. A referral link discount lowers your fee further. See [Cashback](/fees/cashback) and [Referrals and link discounts](/fees/referrals).
+A referral link discount lowers your fee further. See [Cashback](/fees/cashback) and [Referrals and link discounts](/fees/referrals).
 
 ## Priority fee in auto mode
 

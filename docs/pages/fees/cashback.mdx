@@ -7,20 +7,24 @@ description: "Get part of every memecoin trade fee back, paid as the trade settl
 
 Get part of every memecoin trade fee back, paid as the trade settles.
 
-On every memecoin spot trade, Blink pays part of the 0.55% fee back to you. The more you trade, the bigger the share.
+On every memecoin spot trade, Blink pays part of the 1% fee back to you. The more you trade, the bigger the share.
+
+- **Solana:** 0.45% of the trade comes back as base cashback on every trade. Your tier's cashback is a share of the other 0.55%.
+- **EVM chains:** your tier's cashback is a share of the whole 1% fee.
 
 ## Cashback tiers
 
 Your tier follows your own 30-day trading volume. Blink re-checks it every day.
 
-| Tier | 30-day volume | Cashback | Effective fee |
-|---|---|---|---|
-| Bronze | Under $50K | 25% | 0.41% |
-| Silver | $50K – $250K | 35% | 0.36% |
-| Gold | $250K – $1M | 45% | 0.30% |
-| Diamond | Over $1M | 55% | 0.25% |
+| Tier | 30-day volume | Cashback | Effective fee (Solana) | Effective fee (EVM) |
+|---|---|---|---|---|
+| Degen | Under $50K | 25% | 0.41% | 0.75% |
+| Warrior | $50K – $250K | 35% | 0.36% | 0.65% |
+| Gladiator | $250K – $1M | 45% | 0.30% | 0.55% |
+| Commander | Over $1M | 55% | 0.25% | 0.45% |
+| Titan | Founding traders, set by the team | 65% | 0.19% | 0.35% |
 
-Early users may qualify for a higher rate. Contact the team in the Telegram group.
+Titan is not reached by volume. It is the founding-trader rate, which the team sets for early users. Contact the team in the Telegram group.
 
 ## How you get paid
 
@@ -45,14 +49,15 @@ If you joined through a referral link, your fee discount and your cashback stack
 Total benefit = 1 − (1 − link discount) × (1 − cashback)
 ```
 
-Example: a 25% link discount and Silver (35%) cashback:
+Example on Solana: a 25% link discount and Warrior (35%) cashback:
 
 ```
-1 − (0.75 × 0.65) = 51.25% of the 0.55% fee back
+1 − (0.75 × 0.65) = 51.25% of the remaining 0.55% back
+0.45% base + 51.25% × 0.55% ≈ 0.73% of the trade back, so you pay about 0.27%
 ```
 
 :::note
-The total benefit is capped at 65% of the fee, whatever your tier and discount.
+The total benefit (tier cashback plus link discount) is capped at 65% of the fee, whatever your tier and discount. On Solana the cap applies to the 0.55% left after the base cashback.
 :::
 
 See [Referrals and link discounts](/fees/referrals).
